@@ -22,9 +22,7 @@
   --deepMaroon: #350014;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   margin: 0;
@@ -73,23 +71,15 @@ body {
   height: 2px;
   border-radius: 50%;
   background: #f8df9c;
-  box-shadow:
-    0 0 5px #e7c477,
-    0 0 12px rgba(255,220,150,.65);
+  box-shadow: 0 0 5px #e7c477, 0 0 12px rgba(255,220,150,.65);
   animation: particleFall linear infinite;
 }
 
 @keyframes particleFall {
-  0% {
-    transform: translate3d(0,-10px,0);
-    opacity: 0;
-  }
+  0% { transform: translate3d(0,-10px,0); opacity: 0; }
   10% { opacity: .7; }
   75% { opacity: .45; }
-  100% {
-    transform: translate3d(25px,110vh,0);
-    opacity: 0;
-  }
+  100% { transform: translate3d(25px,110vh,0); opacity: 0; }
 }
 
 /* OPENING */
@@ -160,14 +150,8 @@ body {
   transition: opacity 1.8s ease;
 }
 
-#firstOverlay.playing {
-  display: flex;
-}
-
-#firstOverlay.fade {
-  opacity: 0;
-  pointer-events: none;
-}
+#firstOverlay.playing { display: flex; }
+#firstOverlay.fade { opacity: 0; pointer-events: none; }
 
 #firstVideo {
   display: block;
@@ -204,9 +188,8 @@ body {
   background: rgba(55,8,29,.85);
   color: var(--gold);
   font-size: 21px;
-  box-shadow:
-    0 0 12px rgba(214,177,108,.45),
-    inset 0 0 8px rgba(214,177,108,.15);
+  box-shadow: 0 0 12px rgba(214,177,108,.45),
+              inset 0 0 8px rgba(214,177,108,.15);
   z-index: 150;
   display: none;
 }
@@ -228,10 +211,9 @@ body {
   width: 100%;
   overflow: hidden;
   border: 1px solid rgba(225,190,120,.9);
-  box-shadow:
-    0 0 8px rgba(214,177,108,.3),
-    0 0 22px rgba(95,33,44,.3),
-    inset 0 0 8px rgba(214,177,108,.2);
+  box-shadow: 0 0 8px rgba(214,177,108,.3),
+              0 0 22px rgba(95,33,44,.3),
+              inset 0 0 8px rgba(214,177,108,.2);
   background: transparent;
 }
 
@@ -278,9 +260,7 @@ body {
   transition: opacity 1.8s ease;
 }
 
-#birdStage.show {
-  opacity: 1;
-}
+#birdStage.show { opacity: 1; }
 
 #birdVideo {
   display: block;
@@ -297,17 +277,11 @@ body {
   position: relative;
   z-index: 4;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(255,255,255,.025),
-    transparent
-  );
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,.025), transparent);
 }
 
 /* ==================================
-   REAL CLOSED SCROLL
-   rubab.PNG CROPPED INTO 3 LAYERS
+   CLOSED SCROLL WITH ROLLED LOOK
 ================================== */
 
 #scrollSection {
@@ -318,105 +292,144 @@ body {
   background: transparent;
 }
 
-/* CLOSED SCROLL HEIGHT */
-
 .scrollWrap {
   position: relative;
   width: 100%;
   max-width: 650px;
-
-  /* Closed roll height */
   height: 155px;
-
   margin: 0 auto;
   overflow: hidden;
-
-  transition:
-    height 2.5s cubic-bezier(.2,.75,.25,1);
+  isolation: isolate;
+  transition: height 2.5s cubic-bezier(.2,.75,.25,1);
 }
 
-/* FULL OPEN PAPER HEIGHT */
+/* FULL OPEN HEIGHT */
 
 #scrollSection.opened .scrollWrap {
   height: min(150vw, 975px);
 }
 
-/* ALL LAYERS USE FULL OPEN IMAGE SIZE */
+/* IMAGE LAYER */
 
 .scrollLayer {
   position: absolute;
   top: 0;
   left: 0;
-
   width: 100%;
-
-  /* Important: stays full-size while wrapper is closed */
   height: min(150vw, 975px);
-
-  max-height: none;
-
   display: block;
   object-fit: fill;
   pointer-events: none;
 }
 
-/* TOP ROLL
-   SHOW ONLY TOP PART OF FULL IMAGE */
+/* HIDDEN PAPER UNTIL OPEN */
 
-#scrollTop {
-  z-index: 8;
-
-  clip-path: inset(0 0 88% 0);
-}
-
-/* BOTTOM ROLL
-   CROP BOTTOM PART AND MOVE UP
-   SO IT MEETS THE TOP ROLL */
-
-#scrollBottom {
-  z-index: 9;
-
-  clip-path: inset(88% 0 0 0);
-
-  transform: translateY(-78%);
-
+#scrollPaper {
+  z-index: 1;
+  clip-path: inset(0 0 0 0);
+  opacity: 0;
+  transform: scaleY(.03);
+  transform-origin: center top;
   transition:
+    opacity 1.4s ease,
     transform 2.5s cubic-bezier(.2,.75,.25,1);
 }
 
-/* INNER PAPER
-   HIDDEN WHEN CLOSED */
+/* CLOSED SCROLL TOP ROLL */
 
-#scrollPaper {
-  z-index: 7;
-
-  clip-path: inset(10% 0 12% 0);
-
-  transform: scaleY(.015);
-
-  transform-origin: center top;
-
+#scrollTop {
+  z-index: 5;
   opacity: 0;
-
-  transition:
-    transform 2.5s cubic-bezier(.2,.75,.25,1),
-    opacity 1.6s ease;
+  clip-path: inset(0 0 88% 0);
+  transition: opacity 1.2s ease;
 }
 
-/* AUTOMATIC OPENING */
+/* CLOSED SCROLL BOTTOM ROLL */
+
+#scrollBottom {
+  z-index: 6;
+  opacity: 0;
+  clip-path: inset(88% 0 0 0);
+  transform: translateY(-78%);
+  transition:
+    transform 2.5s cubic-bezier(.2,.75,.25,1),
+    opacity 1.2s ease;
+}
+
+/* FAUX CLOSED ROLL — ALWAYS VISIBLE BEFORE OPEN */
+
+.scrollWrap::before {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  top: 35px;
+  left: 3%;
+  width: 94%;
+  height: 82px;
+  border-radius: 45px;
+  background:
+    linear-gradient(
+      180deg,
+      #6a3b19 0%,
+      #d9b879 8%,
+      #f4e4bd 18%,
+      #c9a36a 35%,
+      #f5e8c8 50%,
+      #b68b4f 72%,
+      #f1dba9 88%,
+      #68401f 100%
+    );
+  border: 2px solid #b58b4c;
+  box-shadow:
+    0 7px 12px rgba(20,0,8,.45),
+    inset 0 3px 5px rgba(255,255,255,.7),
+    inset 0 -5px 7px rgba(70,25,5,.35);
+  transition:
+    opacity 1.2s ease,
+    transform 2.5s cubic-bezier(.2,.75,.25,1);
+}
+
+/* GOLD ROLL END CAPS */
+
+.scrollWrap::after {
+  content: "";
+  position: absolute;
+  z-index: 11;
+  top: 28px;
+  left: 1%;
+  width: 98%;
+  height: 96px;
+  border-radius: 50px;
+  border-left: 7px solid #e3c27f;
+  border-right: 7px solid #e3c27f;
+  border-top: 3px solid #b88b4c;
+  border-bottom: 3px solid #8a572b;
+  box-shadow:
+    inset 0 0 8px rgba(70,20,0,.45),
+    0 4px 7px rgba(20,0,8,.35);
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+/* OPEN STATE */
 
 #scrollSection.opened #scrollPaper {
+  opacity: 1;
   transform: scaleY(1);
+}
+
+#scrollSection.opened #scrollTop,
+#scrollSection.opened #scrollBottom {
   opacity: 1;
 }
 
-/* BOTTOM ROLL MOVES TO ITS ORIGINAL POSITION */
-
-#scrollSection.opened #scrollBottom {
-  transform: translateY(0);
+#scrollSection.opened .scrollWrap::before,
+#scrollSection.opened .scrollWrap::after {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* DATE */
+/* DATE IMAGE IN GOLD FRAME */
 
 #dateSection {
   position: relative;
@@ -427,59 +440,65 @@ body {
 
 .dateWrap {
   position: relative;
-  width: 100%;
+  width: calc(100% - 18px);
   max-width: 650px;
   margin: 0 auto;
+  padding: 7px;
+  border: 2px solid #d8b46c;
+  background: linear-gradient(135deg,#6a3b19,#f5dfaa,#a87939,#f5dfaa,#6a3b19);
+  box-shadow:
+    0 0 10px rgba(214,177,108,.45),
+    0 0 24px rgba(95,33,44,.3),
+    inset 0 0 5px rgba(255,255,255,.55);
+}
+
+/* INNER BORDER */
+
+.dateWrap::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255,240,190,.9);
+  z-index: 3;
+  pointer-events: none;
 }
 
 #dateImage {
   display: block;
   width: 100%;
   height: auto;
+  border: 1px solid rgba(130,75,25,.65);
 }
 
-/* RED OUTLINE HEART
-   SLIGHTLY LEFT + BOLD */
+/* HEART — A LITTLE BIGGER + BOLD */
 
 #heartMarker {
   position: absolute;
-
   left: 29%;
   top: 66%;
-
-  width: 20%;
+  width: 23%;
   aspect-ratio: 1 / 1;
-
   transform: translate(-50%,-50%);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   opacity: 0;
-
   z-index: 4;
-
   pointer-events: none;
 }
 
 .heartOutline {
   position: absolute;
   inset: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-family: Arial, sans-serif;
   font-size: 100%;
-  font-weight: bold;
+  font-weight: 900;
   line-height: 1;
-
   color: #c90024;
-
-  -webkit-text-stroke: .7px #c90024;
-
+  -webkit-text-stroke: 1px #c90024;
   text-shadow: none;
   filter: none;
 }
@@ -492,47 +511,36 @@ body {
 }
 
 @keyframes heartTravel {
-
   0% {
     left: 29%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(0deg);
   }
-
   15% {
     left: 29%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(360deg);
   }
-
   35% {
     left: 41%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(720deg);
   }
-
   45% {
     left: 41%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1080deg);
   }
-
-  /* THIRD DATE */
-
   65% {
     left: 51%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
-
-  /* PAUSE AT THIRD DATE */
-
   85% {
     left: 51%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
-
   100% {
     left: 51%;
     top: 66%;
@@ -549,7 +557,7 @@ body {
   background: transparent;
 }
 
-/* MANQABAT KHuwan */
+/* MANQABAT KHUWAN */
 
 .manqabatTitle {
   position: relative;
@@ -562,17 +570,11 @@ body {
   font-family: "Palatino Linotype","Book Antiqua",Georgia,serif;
   font-size: clamp(22px,6vw,36px);
   letter-spacing: 1px;
-  background: linear-gradient(
-    120deg,
-    rgba(68,5,28,.72),
-    rgba(125,42,60,.62),
-    rgba(53,4,23,.75)
-  );
+  background: linear-gradient(120deg,rgba(68,5,28,.72),rgba(125,42,60,.62),rgba(53,4,23,.75));
   border: 1px solid rgba(224,185,113,.85);
   border-radius: 12px;
-  box-shadow:
-    0 0 12px rgba(214,177,108,.25),
-    inset 0 0 12px rgba(214,177,108,.15);
+  box-shadow: 0 0 12px rgba(214,177,108,.25),
+              inset 0 0 12px rgba(214,177,108,.15);
 }
 
 .manqabatTitle::before,
@@ -621,10 +623,9 @@ body {
   margin: 0 auto;
   overflow: hidden;
   border: 1px solid rgba(225,190,120,.9);
-  box-shadow:
-    0 0 8px rgba(214,177,108,.3),
-    0 0 22px rgba(95,33,44,.3),
-    inset 0 0 8px rgba(214,177,108,.2);
+  box-shadow: 0 0 8px rgba(214,177,108,.3),
+              0 0 22px rgba(95,33,44,.3),
+              inset 0 0 8px rgba(214,177,108,.2);
 }
 
 .venueFrame::before,
@@ -670,14 +671,7 @@ body {
   width: 120px;
   height: 1px;
   margin: 25px auto;
-  background: linear-gradient(
-    to right,
-    transparent,
-    #d9b56e,
-    #f7e4a6,
-    #d9b56e,
-    transparent
-  );
+  background: linear-gradient(to right,transparent,#d9b56e,#f7e4a6,#d9b56e,transparent);
   box-shadow: 0 0 8px rgba(214,177,108,.4);
 }
 
@@ -694,9 +688,7 @@ body {
 .reveal {
   opacity: 0;
   transform: translateY(25px);
-  transition:
-    opacity 1.3s ease,
-    transform 1.3s ease;
+  transition: opacity 1.3s ease, transform 1.3s ease;
 }
 
 .reveal.visible {
@@ -707,7 +699,6 @@ body {
 /* MOBILE */
 
 @media(max-width:600px) {
-
   #scrollSection {
     padding: 25px 0 35px;
   }
@@ -722,6 +713,16 @@ body {
 
   .scrollLayer {
     height: 150vw;
+  }
+
+  .scrollWrap::before {
+    top: 28px;
+    height: 76px;
+  }
+
+  .scrollWrap::after {
+    top: 22px;
+    height: 90px;
   }
 
   #dateSection {
@@ -754,14 +755,12 @@ body {
     padding: 45px 18px 80px;
   }
 }
-
 </style>
 </head>
 
 <body>
 
 <div id="background"></div>
-
 <div id="particles"></div>
 
 <!-- OPENING -->
@@ -787,7 +786,6 @@ body {
 <!-- MUSIC -->
 
 <audio id="music" src="music.mp3" loop preload="auto"></audio>
-
 <button id="musicBtn">♫</button>
 
 <!-- BIRD VIDEO -->
@@ -810,60 +808,31 @@ body {
 <!-- CLOSED SCROLL -->
 
 <section id="scrollSection">
-
   <div class="scrollWrap">
 
-    <!-- TOP ROLLER -->
+    <img id="scrollTop" class="scrollLayer" src="rubab.PNG" alt="">
 
-    <img
-      id="scrollTop"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt=""
-    >
+    <img id="scrollPaper" class="scrollLayer" src="rubab.PNG" alt="Invitation scroll">
 
-    <!-- INNER PAPER -->
-
-    <img
-      id="scrollPaper"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt="Invitation scroll"
-    >
-
-    <!-- BOTTOM ROLLER -->
-
-    <img
-      id="scrollBottom"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt=""
-    >
+    <img id="scrollBottom" class="scrollLayer" src="rubab.PNG" alt="">
 
   </div>
-
 </section>
 
 <!-- DATE -->
 
 <section id="dateSection">
-
   <div class="dateWrap">
-
     <img id="dateImage" src="date.PNG" alt="Calendar">
-
     <div id="heartMarker">
       <div class="heartOutline">♡</div>
     </div>
-
   </div>
-
 </section>
 
 <!-- TIME VIDEO -->
 
 <section id="timeSection" class="reveal">
-
   <div class="videoStage">
     <div class="videoFrame">
       <video
@@ -876,7 +845,6 @@ body {
       ></video>
     </div>
   </div>
-
 </section>
 
 <!-- MANQABAT -->
@@ -888,7 +856,6 @@ body {
 <!-- RIDA VIDEO -->
 
 <section id="ridaSection" class="reveal">
-
   <div class="videoStage">
     <div class="videoFrame">
       <video
@@ -901,7 +868,6 @@ body {
       ></video>
     </div>
   </div>
-
 </section>
 
 <div id="emptySpace"></div>
@@ -909,26 +875,20 @@ body {
 <!-- VENUE -->
 
 <section id="venueSection" class="reveal">
-
   <div class="venueFrame">
     <img id="venueImage" src="venue.JPEG" alt="Venue">
   </div>
-
 </section>
 
 <!-- FINAL MESSAGE -->
 
 <section id="closing" class="reveal">
-
   <div class="goldLine"></div>
-
   <div class="closingText">
     Aap sab se shirkat ki<br>
     guzarish hai
   </div>
-
   <div class="goldLine"></div>
-
 </section>
 
 <script>
@@ -938,29 +898,18 @@ body {
 const particles = document.getElementById("particles");
 
 for (let i = 0; i < 35; i++) {
-
   const p = document.createElement("div");
-
   p.className = "particle";
-
   p.style.left = Math.random() * 100 + "%";
-
-  p.style.animationDuration =
-    (9 + Math.random() * 14) + "s";
-
-  p.style.animationDelay =
-    (-Math.random() * 20) + "s";
-
-  p.style.opacity =
-    (.15 + Math.random() * .5);
+  p.style.animationDuration = (9 + Math.random() * 14) + "s";
+  p.style.animationDelay = (-Math.random() * 20) + "s";
+  p.style.opacity = (.15 + Math.random() * .5);
 
   const size = Math.random() > .7 ? 3 : 2;
-
   p.style.width = size + "px";
   p.style.height = size + "px";
 
   particles.appendChild(p);
-
 }
 
 /* ELEMENTS */
@@ -981,18 +930,14 @@ let birdFrozen = false;
 /* OPENING TAP */
 
 opening.addEventListener("click", async () => {
-
   if (started) return;
-
   started = true;
 
   musicBtn.style.display = "block";
-
   music.play().catch(() => {});
 
   firstOverlay.classList.add("playing");
   firstOverlay.classList.add("zoom");
-
   opening.classList.add("hide");
 
   try {
@@ -1001,31 +946,23 @@ opening.addEventListener("click", async () => {
     firstVideo.muted = true;
     firstVideo.play().catch(() => {});
   }
-
 });
 
 /* MUSIC */
 
 musicBtn.addEventListener("click", () => {
-
   if (music.paused) {
-
     music.play().catch(() => {});
     musicBtn.innerHTML = "♫";
-
   } else {
-
     music.pause();
     musicBtn.innerHTML = "♪";
-
   }
-
 });
 
 /* FIRST VIDEO END */
 
 firstVideo.addEventListener("ended", async () => {
-
   birdStage.classList.add("show");
 
   try {
@@ -1038,60 +975,40 @@ firstVideo.addEventListener("ended", async () => {
   firstOverlay.classList.add("fade");
 
   setTimeout(() => {
-
     firstOverlay.classList.remove("playing");
     firstOverlay.style.display = "none";
-
   }, 1800);
-
 });
 
 /* BIRD FREEZE LAST SECOND */
 
 birdVideo.addEventListener("timeupdate", () => {
-
   if (
     birdVideo.duration &&
     birdVideo.currentTime >= birdVideo.duration - 1 &&
     !birdFrozen
   ) {
-
     birdFrozen = true;
-
     birdVideo.pause();
-
-    birdVideo.currentTime =
-      Math.max(0, birdVideo.duration - 1);
-
+    birdVideo.currentTime = Math.max(0, birdVideo.duration - 1);
   }
-
 });
 
-/* SCROLL OPENS ONLY WHEN REACHED */
+/* SCROLL OPENS WHEN REACHED */
 
 let scrollOpened = false;
 
 const scrollObserver = new IntersectionObserver(
   entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting && !scrollOpened) {
-
         scrollOpened = true;
-
         scrollSection.classList.add("opened");
-
         scrollObserver.unobserve(scrollSection);
-
       }
-
     });
-
   },
-  {
-    threshold: .25
-  }
+  { threshold: .25 }
 );
 
 scrollObserver.observe(scrollSection);
@@ -1102,25 +1019,15 @@ let heartStarted = false;
 
 const heartObserver = new IntersectionObserver(
   entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting && !heartStarted) {
-
         heartStarted = true;
-
         dateSection.classList.add("animateHeart");
-
         heartObserver.unobserve(dateSection);
-
       }
-
     });
-
   },
-  {
-    threshold: .35
-  }
+  { threshold: .35 }
 );
 
 heartObserver.observe(dateSection);
@@ -1129,21 +1036,13 @@ heartObserver.observe(dateSection);
 
 const revealObserver = new IntersectionObserver(
   entries => {
-
     entries.forEach(entry => {
-
       if (entry.isIntersecting) {
-
         entry.target.classList.add("visible");
-
       }
-
     });
-
   },
-  {
-    threshold: .12
-  }
+  { threshold: .12 }
 );
 
 document.querySelectorAll(".reveal").forEach(section => {
@@ -1153,32 +1052,20 @@ document.querySelectorAll(".reveal").forEach(section => {
 /* VIDEOS PLAY ON SCROLL */
 
 function setupScrollVideo(video) {
-
   const observer = new IntersectionObserver(
     entries => {
-
       entries.forEach(entry => {
-
         if (entry.isIntersecting) {
-
           video.play().catch(() => {});
-
         } else {
-
           video.pause();
-
         }
-
       });
-
     },
-    {
-      threshold: .4
-    }
+    { threshold: .4 }
   );
 
   observer.observe(video);
-
 }
 
 setupScrollVideo(document.getElementById("timeVideo"));
