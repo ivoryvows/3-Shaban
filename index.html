@@ -15,7 +15,6 @@
 <link rel="preload" as="image" href="venue.JPEG">
 
 <style>
-
 :root {
   --gold: #d8b46c;
   --lightGold: #f5dfaa;
@@ -49,12 +48,10 @@ body {
   inset: 0;
   width: 100%;
   height: 100dvh;
-
   background-image: url("back.JPEG");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-
   z-index: -10;
   pointer-events: none;
 }
@@ -72,17 +69,13 @@ body {
 .particle {
   position: absolute;
   top: -20px;
-
   width: 2px;
   height: 2px;
   border-radius: 50%;
-
   background: #f8df9c;
-
   box-shadow:
     0 0 5px #e7c477,
     0 0 12px rgba(255,220,150,.65);
-
   animation: particleFall linear infinite;
 }
 
@@ -91,10 +84,8 @@ body {
     transform: translate3d(0,-10px,0);
     opacity: 0;
   }
-
   10% { opacity: .7; }
   75% { opacity: .45; }
-
   100% {
     transform: translate3d(25px,110vh,0);
     opacity: 0;
@@ -106,34 +97,24 @@ body {
 #opening {
   position: fixed;
   inset: 0;
-
   width: 100%;
   height: 100dvh;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #350014;
-
   z-index: 300;
   overflow: hidden;
-
   opacity: 1;
   visibility: visible;
-
-  transition:
-    opacity 1.5s ease,
-    visibility 1.5s ease;
+  transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
 #opening img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   object-position: center;
-
   display: block;
 }
 
@@ -147,21 +128,13 @@ body {
   position: absolute;
   bottom: 8%;
   left: 50%;
-
   transform: translateX(-50%);
-
   white-space: nowrap;
-
   font-family: Georgia, serif;
   font-size: clamp(18px,4.5vw,26px);
   letter-spacing: 2px;
-
   color: #f4d99a;
-
-  text-shadow:
-    0 0 7px #94632a,
-    0 0 18px #e6bd62;
-
+  text-shadow: 0 0 7px #94632a, 0 0 18px #e6bd62;
   animation: tapGlow 2.4s ease-in-out infinite;
 }
 
@@ -175,21 +148,15 @@ body {
 #firstOverlay {
   position: fixed;
   inset: 0;
-
   width: 100%;
   height: 100dvh;
-
   display: none;
   align-items: center;
   justify-content: center;
-
   background: #000;
-
   z-index: 250;
   overflow: hidden;
-
   opacity: 1;
-
   transition: opacity 1.8s ease;
 }
 
@@ -204,18 +171,13 @@ body {
 
 #firstVideo {
   display: block;
-
   width: 100%;
   height: 100%;
-
   object-fit: contain;
   object-position: center;
-
   border: none;
   outline: none;
-
   background: #000;
-
   transform: scale(1);
   transform-origin: center center;
 }
@@ -233,25 +195,18 @@ body {
 
 #musicBtn {
   position: fixed;
-
   right: 20px;
   bottom: 25px;
-
   width: 45px;
   height: 45px;
-
   border: 1px solid var(--gold);
   border-radius: 50%;
-
   background: rgba(55,8,29,.85);
-
   color: var(--gold);
   font-size: 21px;
-
   box-shadow:
     0 0 12px rgba(214,177,108,.45),
     inset 0 0 8px rgba(214,177,108,.15);
-
   z-index: 150;
   display: none;
 }
@@ -261,11 +216,8 @@ body {
 .videoStage {
   position: relative;
   width: 100%;
-
   overflow: hidden;
-
   padding: 12px 10px;
-
   background: transparent;
 }
 
@@ -273,32 +225,24 @@ body {
 
 .videoFrame {
   position: relative;
-
   width: 100%;
   overflow: hidden;
-
   border: 1px solid rgba(225,190,120,.9);
-
   box-shadow:
     0 0 8px rgba(214,177,108,.3),
     0 0 22px rgba(95,33,44,.3),
     inset 0 0 8px rgba(214,177,108,.2);
-
   background: transparent;
 }
 
 .videoFrame::before,
 .videoFrame::after {
   content: "";
-
   position: absolute;
-
   width: 23px;
   height: 23px;
-
   z-index: 5;
   pointer-events: none;
-
   border-color: #f1d28c;
   border-style: solid;
 }
@@ -306,26 +250,21 @@ body {
 .videoFrame::before {
   top: 4px;
   left: 4px;
-
   border-width: 1px 0 0 1px;
 }
 
 .videoFrame::after {
   bottom: 4px;
   right: 4px;
-
   border-width: 0 1px 1px 0;
 }
 
 .videoFrame video {
   display: block;
-
   width: 100%;
   height: auto;
-
   object-fit: contain;
   object-position: center;
-
   background: transparent;
 }
 
@@ -333,12 +272,9 @@ body {
 
 #birdStage {
   position: relative;
-
   width: 100%;
   z-index: 2;
-
   opacity: 0;
-
   transition: opacity 1.8s ease;
 }
 
@@ -348,10 +284,8 @@ body {
 
 #birdVideo {
   display: block;
-
   width: 100%;
   height: auto;
-
   object-fit: contain;
 }
 
@@ -360,12 +294,9 @@ body {
 .birdBottom {
   height: 100px;
   margin-top: -50px;
-
   position: relative;
   z-index: 4;
-
   pointer-events: none;
-
   background: linear-gradient(
     to bottom,
     transparent,
@@ -374,105 +305,101 @@ body {
   );
 }
 
-/* CLOSED SCROLL */
+/* ==================================
+   REAL CLOSED SCROLL
+================================== */
 
 #scrollSection {
   position: relative;
-
   width: 100%;
-
-  padding: 30px 0 55px;
-
+  padding: 35px 0 45px;
   overflow: hidden;
-
   background: transparent;
 }
 
+/* CLOSED ROLL HEIGHT */
+
 .scrollWrap {
   position: relative;
-
   width: 100%;
   max-width: 650px;
-
+  height: 155px;
   margin: 0 auto;
-
-  aspect-ratio: 2 / 3;
-
   overflow: hidden;
+
+  transition:
+    height 2.5s cubic-bezier(.2,.75,.25,1);
 }
 
-/* ALL SCROLL LAYERS */
+/* WHEN OPEN, FULL PAPER HEIGHT */
+
+#scrollSection.opened .scrollWrap {
+  height: min(150vw, 975px);
+}
+
+/* ALL IMAGE LAYERS */
 
 .scrollLayer {
   position: absolute;
-  inset: 0;
-
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-
   display: block;
-
   object-fit: fill;
-
   pointer-events: none;
 }
 
-/* TOP ROLLER */
+/* TOP ROLLER
+   ONLY TOP 12% VISIBLE */
 
 #scrollTop {
-  z-index: 6;
-
+  z-index: 8;
   clip-path: inset(0 0 88% 0);
 }
 
-/* BOTTOM ROLLER */
+/* BOTTOM ROLLER
+   ONLY BOTTOM 12% VISIBLE
+   MOVED UP TO TOP ROLLER */
 
 #scrollBottom {
-  z-index: 7;
+  z-index: 9;
 
-  clip-path: inset(82% 0 0 0);
+  clip-path: inset(88% 0 0 0);
 
-  transform: translateY(-70%);
+  transform: translateY(-78%);
 
   transition:
-    transform 2.3s cubic-bezier(.2,.75,.25,1);
+    transform 2.5s cubic-bezier(.2,.75,.25,1);
 }
 
-/* PAPER COMPLETELY HIDDEN WHILE CLOSED */
+/* INNER PAPER
+   HIDDEN WHILE SCROLL IS CLOSED */
 
 #scrollPaper {
-  z-index: 5;
+  z-index: 7;
 
-  clip-path: inset(9% 0 12% 0);
+  clip-path: inset(10% 0 12% 0);
 
-  transform: scaleY(.001);
+  transform: scaleY(.015);
 
   transform-origin: center top;
 
   opacity: 0;
 
-  visibility: hidden;
-
   transition:
     transform 2.5s cubic-bezier(.2,.75,.25,1),
-    opacity 1.6s ease,
-    visibility 0s linear 1.6s;
+    opacity 1.6s ease;
 }
 
-/* OPEN ONLY WHEN SCROLL SECTION IS REACHED */
+/* OPEN ANIMATION */
 
 #scrollSection.opened #scrollPaper {
   transform: scaleY(1);
-
   opacity: 1;
-
-  visibility: visible;
-
-  transition:
-    transform 2.5s cubic-bezier(.2,.75,.25,1),
-    opacity 1.6s ease,
-    visibility 0s;
 }
+
+/* BOTTOM ROLLER RETURNS TO ORIGINAL PLACE */
 
 #scrollSection.opened #scrollBottom {
   transform: translateY(0);
@@ -482,31 +409,25 @@ body {
 
 #dateSection {
   position: relative;
-
   width: 100%;
-
   padding: 35px 0 45px;
-
   background: transparent;
 }
 
 .dateWrap {
   position: relative;
-
   width: 100%;
   max-width: 650px;
-
   margin: 0 auto;
 }
 
 #dateImage {
   display: block;
-
   width: 100%;
   height: auto;
 }
 
-/* BIG RED HEART */
+/* RED OUTLINE HEART */
 
 #heartMarker {
   position: absolute;
@@ -539,34 +460,23 @@ body {
   justify-content: center;
 
   font-family: Arial, sans-serif;
-
   font-size: 100%;
   line-height: 1;
 
-  color: #e60026;
+  color: #c90024;
 
-  -webkit-text-stroke: 1px #a6001d;
-
-  text-shadow:
-    0 0 3px #ffb3c0,
-    0 0 7px #f03a55,
-    0 0 12px rgba(230,0,38,.6);
-
-  filter:
-    drop-shadow(0 0 4px rgba(230,0,38,.6));
+  text-shadow: none;
+  filter: none;
 }
 
-/* HEART TRAVEL 1 -> 2 -> 3 */
+/* HEART TRAVEL */
 
 #dateSection.animateHeart #heartMarker {
   opacity: 1;
-
   animation: heartTravel 7s ease-in-out forwards;
 }
 
 @keyframes heartTravel {
-
-  /* FIRST DATE */
 
   0% {
     left: 30%;
@@ -580,8 +490,6 @@ body {
     transform: translate(-50%,-50%) rotate(360deg);
   }
 
-  /* SECOND DATE */
-
   35% {
     left: 42%;
     top: 66%;
@@ -594,26 +502,24 @@ body {
     transform: translate(-50%,-50%) rotate(1080deg);
   }
 
-  /* THIRD DATE - A LITTLE LEFT */
+  /* THIRD DATE - SLIGHTLY RIGHT */
 
   65% {
-    left: 49%;
+    left: 52%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
 
   /* PAUSE AT THIRD DATE */
 
-  88% {
-    left: 49%;
+  85% {
+    left: 52%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
 
-  /* FINAL SMALL ROTATION */
-
   100% {
-    left: 49%;
+    left: 52%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1800deg);
   }
@@ -623,11 +529,8 @@ body {
 
 #timeSection {
   position: relative;
-
   width: 100%;
-
   padding: 20px 0 40px;
-
   background: transparent;
 }
 
@@ -635,39 +538,23 @@ body {
 
 .manqabatTitle {
   position: relative;
-
   width: calc(100% - 30px);
   max-width: 620px;
-
   margin: 25px auto 12px;
-
   padding: 15px 12px;
-
   text-align: center;
-
   color: #f0d69a;
-
-  font-family:
-    "Palatino Linotype",
-    "Book Antiqua",
-    Georgia,
-    serif;
-
+  font-family: "Palatino Linotype","Book Antiqua",Georgia,serif;
   font-size: clamp(22px,6vw,36px);
-
   letter-spacing: 1px;
-
   background: linear-gradient(
     120deg,
     rgba(68,5,28,.72),
     rgba(125,42,60,.62),
     rgba(53,4,23,.75)
   );
-
   border: 1px solid rgba(224,185,113,.85);
-
   border-radius: 12px;
-
   box-shadow:
     0 0 12px rgba(214,177,108,.25),
     inset 0 0 12px rgba(214,177,108,.15);
@@ -676,69 +563,49 @@ body {
 .manqabatTitle::before,
 .manqabatTitle::after {
   content: "✦";
-
   position: absolute;
   top: 50%;
-
   transform: translateY(-50%);
-
   color: #dcb970;
   font-size: 16px;
 }
 
-.manqabatTitle::before {
-  left: 12px;
-}
-
-.manqabatTitle::after {
-  right: 12px;
-}
+.manqabatTitle::before { left: 12px; }
+.manqabatTitle::after { right: 12px; }
 
 /* RIDA VIDEO */
 
 #ridaSection {
   position: relative;
-
   width: 100%;
-
   padding: 20px 0 40px;
-
   background: transparent;
 }
 
-/* SPACE */
+/* SPACE AFTER RIDA */
 
 #emptySpace {
   width: 100%;
   height: 50px;
-
   background: transparent;
 }
 
-/* VENUE GOLD FRAME */
+/* VENUE */
 
 #venueSection {
   position: relative;
-
   width: 100%;
-
   padding: 20px 10px 30px;
-
   background: transparent;
 }
 
 .venueFrame {
   position: relative;
-
   width: 100%;
   max-width: 650px;
-
   margin: 0 auto;
-
   overflow: hidden;
-
   border: 1px solid rgba(225,190,120,.9);
-
   box-shadow:
     0 0 8px rgba(214,177,108,.3),
     0 0 22px rgba(95,33,44,.3),
@@ -748,16 +615,11 @@ body {
 .venueFrame::before,
 .venueFrame::after {
   content: "";
-
   position: absolute;
-
   width: 25px;
   height: 25px;
-
   z-index: 5;
-
   pointer-events: none;
-
   border-color: #f1d28c;
   border-style: solid;
 }
@@ -765,42 +627,34 @@ body {
 .venueFrame::before {
   top: 4px;
   left: 4px;
-
   border-width: 1px 0 0 1px;
 }
 
 .venueFrame::after {
   bottom: 4px;
   right: 4px;
-
   border-width: 0 1px 1px 0;
 }
 
 #venueImage {
   display: block;
-
   width: 100%;
   height: auto;
 }
 
-/* FINAL MAROON MESSAGE */
+/* FINAL MESSAGE */
 
 #closing {
   position: relative;
-
   padding: 65px 20px 100px;
-
   text-align: center;
-
   background: transparent;
 }
 
 .goldLine {
   width: 120px;
   height: 1px;
-
   margin: 25px auto;
-
   background: linear-gradient(
     to right,
     transparent,
@@ -809,34 +663,22 @@ body {
     #d9b56e,
     transparent
   );
-
   box-shadow: 0 0 8px rgba(214,177,108,.4);
 }
 
 .closingText {
-  font-family:
-    "Palatino Linotype",
-    "Book Antiqua",
-    Georgia,
-    serif;
-
+  font-family: "Palatino Linotype","Book Antiqua",Georgia,serif;
   font-size: clamp(26px,6vw,40px);
-
   line-height: 1.7;
-
   color: #650020;
-
-  text-shadow:
-    0 1px 1px rgba(255,220,170,.35);
+  text-shadow: 0 1px 1px rgba(255,220,170,.35);
 }
 
 /* REVEAL */
 
 .reveal {
   opacity: 0;
-
   transform: translateY(25px);
-
   transition:
     opacity 1.3s ease,
     transform 1.3s ease;
@@ -844,7 +686,6 @@ body {
 
 .reveal.visible {
   opacity: 1;
-
   transform: translateY(0);
 }
 
@@ -853,7 +694,15 @@ body {
 @media(max-width:600px) {
 
   #scrollSection {
-    padding: 25px 0 40px;
+    padding: 25px 0 35px;
+  }
+
+  .scrollWrap {
+    height: 135px;
+  }
+
+  #scrollSection.opened .scrollWrap {
+    height: 150vw;
   }
 
   #dateSection {
@@ -885,7 +734,6 @@ body {
   #closing {
     padding: 45px 18px 80px;
   }
-
 }
 
 </style>
@@ -893,30 +741,20 @@ body {
 
 <body>
 
-<!-- CONTINUOUS BACKGROUND -->
-
 <div id="background"></div>
-
-<!-- GOLD PARTICLES -->
 
 <div id="particles"></div>
 
 <!-- OPENING -->
 
 <div id="opening">
-
   <img src="pic.jpg" alt="Invitation Opening">
-
-  <div class="tapText">
-    ✦ Tap to Open ✦
-  </div>
-
+  <div class="tapText">✦ Tap to Open ✦</div>
 </div>
 
-<!-- FIRST VIDEO FULLSCREEN -->
+<!-- FIRST VIDEO -->
 
 <div id="firstOverlay">
-
   <video
     id="firstVideo"
     src="first.mov"
@@ -925,26 +763,18 @@ body {
     preload="auto"
     muted
   ></video>
-
 </div>
 
 <!-- MUSIC -->
 
-<audio
-  id="music"
-  src="music.mp3"
-  loop
-  preload="auto"
-></audio>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
 
 <button id="musicBtn">♫</button>
 
-<!-- BIRD VIDEO ALREADY BEHIND -->
+<!-- BIRD VIDEO -->
 
 <section id="birdStage" class="videoStage">
-
   <div class="videoFrame">
-
     <video
       id="birdVideo"
       src="bird.mov"
@@ -953,9 +783,7 @@ body {
       preload="auto"
       muted
     ></video>
-
   </div>
-
 </section>
 
 <div class="birdBottom"></div>
@@ -966,6 +794,8 @@ body {
 
   <div class="scrollWrap">
 
+    <!-- TOP ROLLER -->
+
     <img
       id="scrollTop"
       class="scrollLayer"
@@ -973,12 +803,16 @@ body {
       alt=""
     >
 
+    <!-- INNER PAPER -->
+
     <img
       id="scrollPaper"
       class="scrollLayer"
       src="rubab.PNG"
-      alt="Invitation scroll paper"
+      alt="Invitation scroll"
     >
+
+    <!-- BOTTOM ROLLER -->
 
     <img
       id="scrollBottom"
@@ -997,18 +831,10 @@ body {
 
   <div class="dateWrap">
 
-    <img
-      id="dateImage"
-      src="date.PNG"
-      alt="Calendar"
-    >
+    <img id="dateImage" src="date.PNG" alt="Calendar">
 
     <div id="heartMarker">
-
-      <div class="heartOutline">
-        ♡
-      </div>
-
+      <div class="heartOutline">♡</div>
     </div>
 
   </div>
@@ -1020,9 +846,7 @@ body {
 <section id="timeSection" class="reveal">
 
   <div class="videoStage">
-
     <div class="videoFrame">
-
       <video
         id="timeVideo"
         src="time.mov"
@@ -1031,14 +855,12 @@ body {
         preload="metadata"
         muted
       ></video>
-
     </div>
-
   </div>
 
 </section>
 
-<!-- MANQABAT KHuwan -->
+<!-- MANQABAT -->
 
 <div class="manqabatTitle reveal">
   Manqabat Khuwan
@@ -1049,9 +871,7 @@ body {
 <section id="ridaSection" class="reveal">
 
   <div class="videoStage">
-
     <div class="videoFrame">
-
       <video
         id="ridaVideo"
         src="rida.MP4"
@@ -1060,14 +880,10 @@ body {
         preload="metadata"
         muted
       ></video>
-
     </div>
-
   </div>
 
 </section>
-
-<!-- SPACE -->
 
 <div id="emptySpace"></div>
 
@@ -1076,13 +892,7 @@ body {
 <section id="venueSection" class="reveal">
 
   <div class="venueFrame">
-
-    <img
-      id="venueImage"
-      src="venue.JPEG"
-      alt="Venue"
-    >
-
+    <img id="venueImage" src="venue.JPEG" alt="Venue">
   </div>
 
 </section>
@@ -1106,8 +916,7 @@ body {
 
 /* GOLD PARTICLES */
 
-const particles =
-  document.getElementById("particles");
+const particles = document.getElementById("particles");
 
 for (let i = 0; i < 35; i++) {
 
@@ -1115,8 +924,7 @@ for (let i = 0; i < 35; i++) {
 
   p.className = "particle";
 
-  p.style.left =
-    Math.random() * 100 + "%";
+  p.style.left = Math.random() * 100 + "%";
 
   p.style.animationDuration =
     (9 + Math.random() * 14) + "s";
@@ -1127,8 +935,7 @@ for (let i = 0; i < 35; i++) {
   p.style.opacity =
     (.15 + Math.random() * .5);
 
-  const size =
-    Math.random() > .7 ? 3 : 2;
+  const size = Math.random() > .7 ? 3 : 2;
 
   p.style.width = size + "px";
   p.style.height = size + "px";
@@ -1139,32 +946,15 @@ for (let i = 0; i < 35; i++) {
 
 /* ELEMENTS */
 
-const opening =
-  document.getElementById("opening");
-
-const firstOverlay =
-  document.getElementById("firstOverlay");
-
-const firstVideo =
-  document.getElementById("firstVideo");
-
-const music =
-  document.getElementById("music");
-
-const musicBtn =
-  document.getElementById("musicBtn");
-
-const birdStage =
-  document.getElementById("birdStage");
-
-const birdVideo =
-  document.getElementById("birdVideo");
-
-const scrollSection =
-  document.getElementById("scrollSection");
-
-const dateSection =
-  document.getElementById("dateSection");
+const opening = document.getElementById("opening");
+const firstOverlay = document.getElementById("firstOverlay");
+const firstVideo = document.getElementById("firstVideo");
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+const birdStage = document.getElementById("birdStage");
+const birdVideo = document.getElementById("birdVideo");
+const scrollSection = document.getElementById("scrollSection");
+const dateSection = document.getElementById("dateSection");
 
 let started = false;
 let birdFrozen = false;
@@ -1187,55 +977,43 @@ opening.addEventListener("click", async () => {
   opening.classList.add("hide");
 
   try {
-
     await firstVideo.play();
-
   } catch (error) {
-
     firstVideo.muted = true;
-
     firstVideo.play().catch(() => {});
-
   }
 
 });
 
-/* MUSIC CONTROL */
+/* MUSIC */
 
 musicBtn.addEventListener("click", () => {
 
   if (music.paused) {
 
     music.play().catch(() => {});
-
     musicBtn.innerHTML = "♫";
 
   } else {
 
     music.pause();
-
     musicBtn.innerHTML = "♪";
 
   }
 
 });
 
-/* FIRST VIDEO END -> BIRD REVEAL */
+/* FIRST VIDEO END */
 
 firstVideo.addEventListener("ended", async () => {
 
   birdStage.classList.add("show");
 
   try {
-
     await birdVideo.play();
-
   } catch (error) {
-
     birdVideo.muted = true;
-
     birdVideo.play().catch(() => {});
-
   }
 
   firstOverlay.classList.add("fade");
@@ -1243,7 +1021,6 @@ firstVideo.addEventListener("ended", async () => {
   setTimeout(() => {
 
     firstOverlay.classList.remove("playing");
-
     firstOverlay.style.display = "none";
 
   }, 1800);
@@ -1273,27 +1050,30 @@ birdVideo.addEventListener("timeupdate", () => {
 
 /* SCROLL OPENS ONLY WHEN REACHED */
 
-const scrollObserver =
-  new IntersectionObserver(
-    entries => {
+let scrollOpened = false;
 
-      entries.forEach(entry => {
+const scrollObserver = new IntersectionObserver(
+  entries => {
 
-        if (entry.isIntersecting) {
+    entries.forEach(entry => {
 
-          scrollSection.classList.add("opened");
+      if (entry.isIntersecting && !scrollOpened) {
 
-          scrollObserver.unobserve(scrollSection);
+        scrollOpened = true;
 
-        }
+        scrollSection.classList.add("opened");
 
-      });
+        scrollObserver.unobserve(scrollSection);
 
-    },
-    {
-      threshold: .35
-    }
-  );
+      }
+
+    });
+
+  },
+  {
+    threshold: .25
+  }
+);
 
 scrollObserver.observe(scrollSection);
 
@@ -1301,46 +1081,72 @@ scrollObserver.observe(scrollSection);
 
 let heartStarted = false;
 
-const heartObserver =
-  new IntersectionObserver(
-    entries => {
+const heartObserver = new IntersectionObserver(
+  entries => {
 
-      entries.forEach(entry => {
+    entries.forEach(entry => {
 
-        if (
-          entry.isIntersecting &&
-          !heartStarted
-        ) {
+      if (entry.isIntersecting && !heartStarted) {
 
-          heartStarted = true;
+        heartStarted = true;
 
-          dateSection.classList.add("animateHeart");
+        dateSection.classList.add("animateHeart");
 
-          heartObserver.unobserve(dateSection);
+        heartObserver.unobserve(dateSection);
 
-        }
+      }
 
-      });
+    });
 
-    },
-    {
-      threshold: .35
-    }
-  );
+  },
+  {
+    threshold: .35
+  }
+);
 
 heartObserver.observe(dateSection);
 
 /* REVEAL SECTIONS */
 
-const revealObserver =
-  new IntersectionObserver(
+const revealObserver = new IntersectionObserver(
+  entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+
+      }
+
+    });
+
+  },
+  {
+    threshold: .12
+  }
+);
+
+document.querySelectorAll(".reveal").forEach(section => {
+  revealObserver.observe(section);
+});
+
+/* VIDEOS PLAY ON SCROLL */
+
+function setupScrollVideo(video) {
+
+  const observer = new IntersectionObserver(
     entries => {
 
       entries.forEach(entry => {
 
         if (entry.isIntersecting) {
 
-          entry.target.classList.add("visible");
+          video.play().catch(() => {});
+
+        } else {
+
+          video.pause();
 
         }
 
@@ -1348,57 +1154,16 @@ const revealObserver =
 
     },
     {
-      threshold: .12
+      threshold: .4
     }
   );
-
-document
-  .querySelectorAll(".reveal")
-  .forEach(section => {
-
-    revealObserver.observe(section);
-
-  });
-
-/* VIDEOS PLAY ON SCROLL */
-
-function setupScrollVideo(video) {
-
-  const observer =
-    new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting) {
-
-            video.play().catch(() => {});
-
-          } else {
-
-            video.pause();
-
-          }
-
-        });
-
-      },
-      {
-        threshold: .4
-      }
-    );
 
   observer.observe(video);
 
 }
 
-setupScrollVideo(
-  document.getElementById("timeVideo")
-);
-
-setupScrollVideo(
-  document.getElementById("ridaVideo")
-);
+setupScrollVideo(document.getElementById("timeVideo"));
+setupScrollVideo(document.getElementById("ridaVideo"));
 
 </script>
 
