@@ -278,9 +278,9 @@ body {
 }
 
 /* =========================================
-   RUBAB ROLL
-   CLOSED: RODS TOGETHER, PAPER HIDDEN
-   OPEN: FULL IMAGE REVEALED ON SCROLL
+   RUBAB SCROLL
+   CLOSED: TOP AND BOTTOM ROLLERS TOGETHER
+   OPEN: FULL INVITATION ON SCROLL
 ========================================= */
 
 #scrollSection {
@@ -291,7 +291,7 @@ body {
   background: transparent;
 }
 
-/* WRAPPER - CLOSED HEIGHT */
+/* WRAPPER */
 
 .scrollWrap {
   position: relative;
@@ -300,18 +300,16 @@ body {
   height: var(--closed-height, 150px);
   overflow: hidden;
   isolation: isolate;
-
-  transition:
-    height 3s cubic-bezier(.2,.75,.25,1);
+  transition: height 3s cubic-bezier(.2,.75,.25,1);
 }
 
-/* FULL HEIGHT WHEN OPEN */
+/* FULL OPEN HEIGHT */
 
 #scrollSection.opened .scrollWrap {
   height: var(--image-height, 1000px);
 }
 
-/* ALL LAYERS SAME ORIGINAL IMAGE SIZE */
+/* ALL IMAGE LAYERS KEEP ORIGINAL DIMENSIONS */
 
 .scrollLayer {
   position: absolute;
@@ -325,49 +323,43 @@ body {
   user-select: none;
 }
 
-/* TOP ROD */
+/* TOP GOLDEN ROLLER */
 
 #scrollTop {
   z-index: 10;
-  clip-path: inset(0 0 88% 0);
+  clip-path: inset(0 0 91% 0);
 }
 
-/* PAPER - CLOSED */
+/* INVITATION PAPER - CLOSED */
 
 #scrollPaper {
   z-index: 5;
-
-  /* Initially only a tiny hidden strip */
-  clip-path: inset(12% 0 84% 0);
-
+  clip-path: inset(9% 0 10% 0);
+  transform: scaleY(0);
+  transform-origin: top center;
   opacity: 0;
-
   transition:
-    clip-path 3s cubic-bezier(.2,.75,.25,1),
-    opacity 1.2s ease;
+    transform 3s cubic-bezier(.2,.75,.25,1),
+    opacity 1s ease;
 }
 
-/* BOTTOM ROD - MOVED UP WHEN CLOSED */
+/* BOTTOM ROLLER - MOVES UP */
 
 #scrollBottom {
   z-index: 11;
   clip-path: inset(84% 0 0 0);
-
-  /* Move original bottom rod up beneath top rod */
-  transform: translateY(-72%);
-
-  transition:
-    transform 3s cubic-bezier(.2,.75,.25,1);
+  transform: translateY(-76%);
+  transition: transform 3s cubic-bezier(.2,.75,.25,1);
 }
 
 /* OPEN PAPER */
 
 #scrollSection.opened #scrollPaper {
-  clip-path: inset(12% 0 16% 0);
+  transform: scaleY(1);
   opacity: 1;
 }
 
-/* BOTTOM ROD RETURNS TO ORIGINAL POSITION */
+/* BOTTOM ROLLER RETURNS TO ORIGINAL POSITION */
 
 #scrollSection.opened #scrollBottom {
   transform: translateY(0);
@@ -857,9 +849,8 @@ function setRubabDimensions() {
     scrollWrap.style.width = maxWidth + "px";
     scrollWrap.style.setProperty("--image-height", fullHeight + "px");
 
-    /* CLOSED ROLL HEIGHT: RODS TOGETHER */
-
-    const closedHeight = fullHeight * 0.28;
+    /* CLOSED HEIGHT - COMPACT ROLL */
+    const closedHeight = fullHeight * 0.16;
 
     scrollWrap.style.setProperty("--closed-height", closedHeight + "px");
 
