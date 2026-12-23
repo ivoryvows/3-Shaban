@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#59001b">
-
 <title>Mehfil Invitation</title>
 
 <link rel="preload" as="image" href="pic.jpg">
@@ -38,7 +38,7 @@ body {
   background: transparent;
 }
 
-/* CONTINUOUS BACKGROUND */
+/* BACKGROUND */
 
 #background {
   position: fixed;
@@ -132,7 +132,7 @@ body {
   50% { opacity: .55; }
 }
 
-/* FIRST VIDEO FULLSCREEN */
+/* FIRST VIDEO */
 
 #firstOverlay {
   position: fixed;
@@ -202,8 +202,6 @@ body {
   padding: 12px 10px;
   background: transparent;
 }
-
-/* GOLD VIDEO FRAME */
 
 .videoFrame {
   position: relative;
@@ -280,10 +278,11 @@ body {
 }
 
 /* =========================================
-   RUBAB PNG - CLOSED TO OPEN
-   TOP ROD CROP = 12%
-   BOTTOM ROD CROP = 16%
-   FULL IMAGE PROPORTIONS PRESERVED
+   RUBAB ROLLER
+   REAL IMAGE PROPORTIONS
+   EXACT TOP/BOTTOM IMAGE CROPS
+   CLOSED RODS TOGETHER
+   AUTOMATIC OPEN ON SCROLL
 ========================================= */
 
 #scrollSection {
@@ -294,13 +293,13 @@ body {
   background: transparent;
 }
 
-/* SCROLL WRAPPER */
+/* WRAPPER HEIGHT SET BY JS */
 
 .scrollWrap {
   position: relative;
   width: 100%;
   max-width: 650px;
-  height: 125px;
+  height: var(--closed-height, 100px);
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
@@ -308,21 +307,20 @@ body {
     height 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* OPENED FULL IMAGE HEIGHT
-   IMAGE ASPECT RATIO APPROX 832:1472 */
+/* OPEN FULL HEIGHT */
 
 #scrollSection.opened .scrollWrap {
-  height: min(176.9vw, 1150px);
+  height: var(--image-height, 1000px);
 }
 
-/* ALL IMAGE LAYERS */
+/* ALL LAYERS USE SAME REAL IMAGE SIZE */
 
 .scrollLayer {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: min(176.9vw, 1150px);
+  height: var(--image-height, 1000px);
   display: block;
   object-fit: fill;
   pointer-events: none;
@@ -330,51 +328,45 @@ body {
 }
 
 /* TOP ROD
-   SHOW TOP 12% OF IMAGE */
+   IMAGE TOP 12% */
 
 #scrollTop {
   z-index: 8;
   clip-path: inset(0 0 88% 0);
   transform: translateY(0);
-
   transition:
     transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* INNER PAPER */
+/* INNER PAPER
+   BETWEEN TOP 12% AND BOTTOM 16% */
 
 #scrollPaper {
   z-index: 5;
   clip-path: inset(12% 0 16% 0);
-
   transform: scaleY(.015);
   transform-origin: center top;
-
   opacity: 0;
-
   transition:
     transform 2.8s cubic-bezier(.2,.75,.25,1),
     opacity 1.7s ease;
 }
 
 /* BOTTOM ROD
-   SHOW BOTTOM 16% OF IMAGE */
+   IMAGE LAST 16% */
 
 #scrollBottom {
   z-index: 9;
   clip-path: inset(84% 0 0 0);
-
-  /* Move bottom rod up beside top rod while closed */
   transform: translateY(-72%);
-
   transition:
     transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* AUTOMATIC OPEN */
+/* OPEN MOVEMENT */
 
 #scrollSection.opened #scrollTop {
-  transform: translateY(-7%);
+  transform: translateY(-12%);
 }
 
 #scrollSection.opened #scrollPaper {
@@ -386,7 +378,7 @@ body {
   transform: translateY(0);
 }
 
-/* DATE IMAGE IN GOLD FRAME */
+/* DATE IMAGE */
 
 #dateSection {
   position: relative;
@@ -408,8 +400,6 @@ body {
     0 0 24px rgba(95,33,44,.3),
     inset 0 0 5px rgba(255,255,255,.55);
 }
-
-/* INNER BORDER */
 
 .dateWrap::before {
   content: "";
@@ -473,37 +463,31 @@ body {
     top: 65%;
     transform: translate(-50%,-50%) rotate(0deg);
   }
-
   15% {
     left: 29%;
     top: 65%;
     transform: translate(-50%,-50%) rotate(360deg);
   }
-
   35% {
     left: 41%;
     top: 65%;
     transform: translate(-50%,-50%) rotate(720deg);
   }
-
   45% {
     left: 41%;
     top: 65%;
     transform: translate(-50%,-50%) rotate(1080deg);
   }
-
   65% {
     left: 51%;
     top: 65%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
-
   85% {
     left: 51%;
     top: 65%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
-
   100% {
     left: 51%;
     top: 65%;
@@ -520,7 +504,7 @@ body {
   background: transparent;
 }
 
-/* MANQABAT KHUWAN */
+/* MANQABAT */
 
 .manqabatTitle {
   position: relative;
@@ -662,21 +646,8 @@ body {
 /* MOBILE */
 
 @media(max-width:600px) {
-
   #scrollSection {
     padding: 25px 0 35px;
-  }
-
-  .scrollWrap {
-    height: 115px;
-  }
-
-  #scrollSection.opened .scrollWrap {
-    height: 176.9vw;
-  }
-
-  .scrollLayer {
-    height: 176.9vw;
   }
 
   #dateSection {
@@ -759,31 +730,16 @@ body {
 
 <div class="birdBottom"></div>
 
-<!-- RUBAB CLOSED SCROLL -->
+<!-- RUBAB ROLLER -->
 
 <section id="scrollSection">
   <div class="scrollWrap">
 
-    <img
-      id="scrollTop"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt=""
-    >
+    <img id="scrollTop" class="scrollLayer" src="rubab.PNG" alt="">
 
-    <img
-      id="scrollPaper"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt="Invitation scroll"
-    >
+    <img id="scrollPaper" class="scrollLayer" src="rubab.PNG" alt="Invitation">
 
-    <img
-      id="scrollBottom"
-      class="scrollLayer"
-      src="rubab.PNG"
-      alt=""
-    >
+    <img id="scrollBottom" class="scrollLayer" src="rubab.PNG" alt="">
 
   </div>
 </section>
@@ -891,7 +847,43 @@ const musicBtn = document.getElementById("musicBtn");
 const birdStage = document.getElementById("birdStage");
 const birdVideo = document.getElementById("birdVideo");
 const scrollSection = document.getElementById("scrollSection");
+const scrollWrap = document.querySelector(".scrollWrap");
+const scrollImage = document.getElementById("scrollPaper");
 const dateSection = document.getElementById("dateSection");
+
+/* =========================================
+   RUBAB IMAGE PROPORTION CALCULATION
+   USE ORIGINAL NATURAL IMAGE RATIO
+========================================= */
+
+function setRubabDimensions() {
+  const img = new Image();
+
+  img.onload = function() {
+    const maxWidth = Math.min(window.innerWidth, 650);
+    const fullHeight = maxWidth * (img.naturalHeight / img.naturalWidth);
+
+    scrollWrap.style.setProperty("--image-height", fullHeight + "px");
+
+    /* Closed height: top rod crop height plus a little overlap */
+    const closedHeight = fullHeight * 0.14;
+
+    scrollWrap.style.setProperty("--closed-height", closedHeight + "px");
+
+    /* Each layer is exactly the full image's displayed dimensions */
+    scrollWrap.style.height = scrollSection.classList.contains("opened")
+      ? fullHeight + "px"
+      : closedHeight + "px";
+  };
+
+  img.src = "rubab.PNG";
+}
+
+setRubabDimensions();
+
+window.addEventListener("resize", setRubabDimensions);
+
+/* START STATE */
 
 let started = false;
 let birdFrozen = false;
@@ -963,7 +955,7 @@ birdVideo.addEventListener("timeupdate", () => {
   }
 });
 
-/* RUBAB AUTO OPENS WHEN SCROLL SECTION ENTERS VIEW */
+/* RUBAB AUTO OPEN WHEN SECTION ENTERS VIEW */
 
 let scrollOpened = false;
 
@@ -973,10 +965,13 @@ const scrollObserver = new IntersectionObserver(
       if (entry.isIntersecting && !scrollOpened) {
         scrollOpened = true;
 
-        /* Automatically open Rubab */
+        /* Open the roller */
         scrollSection.classList.add("opened");
 
-        /* Stop observing after it opens */
+        /* Update wrapper to full image height */
+        setRubabDimensions();
+
+        /* Stop observing once it opens */
         scrollObserver.unobserve(scrollSection);
       }
     });
