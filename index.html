@@ -307,6 +307,7 @@ body {
 
 /* ==================================
    REAL CLOSED SCROLL
+   rubab.PNG CROPPED INTO 3 LAYERS
 ================================== */
 
 #scrollSection {
@@ -317,13 +318,16 @@ body {
   background: transparent;
 }
 
-/* CLOSED ROLL HEIGHT */
+/* CLOSED SCROLL HEIGHT */
 
 .scrollWrap {
   position: relative;
   width: 100%;
   max-width: 650px;
+
+  /* Closed roll height */
   height: 155px;
+
   margin: 0 auto;
   overflow: hidden;
 
@@ -331,36 +335,43 @@ body {
     height 2.5s cubic-bezier(.2,.75,.25,1);
 }
 
-/* WHEN OPEN, FULL PAPER HEIGHT */
+/* FULL OPEN PAPER HEIGHT */
 
 #scrollSection.opened .scrollWrap {
   height: min(150vw, 975px);
 }
 
-/* ALL IMAGE LAYERS */
+/* ALL LAYERS USE FULL OPEN IMAGE SIZE */
 
 .scrollLayer {
   position: absolute;
   top: 0;
   left: 0;
+
   width: 100%;
-  height: 100%;
+
+  /* Important: stays full-size while wrapper is closed */
+  height: min(150vw, 975px);
+
+  max-height: none;
+
   display: block;
   object-fit: fill;
   pointer-events: none;
 }
 
-/* TOP ROLLER
-   ONLY TOP 12% VISIBLE */
+/* TOP ROLL
+   SHOW ONLY TOP PART OF FULL IMAGE */
 
 #scrollTop {
   z-index: 8;
+
   clip-path: inset(0 0 88% 0);
 }
 
-/* BOTTOM ROLLER
-   ONLY BOTTOM 12% VISIBLE
-   MOVED UP TO TOP ROLLER */
+/* BOTTOM ROLL
+   CROP BOTTOM PART AND MOVE UP
+   SO IT MEETS THE TOP ROLL */
 
 #scrollBottom {
   z-index: 9;
@@ -374,7 +385,7 @@ body {
 }
 
 /* INNER PAPER
-   HIDDEN WHILE SCROLL IS CLOSED */
+   HIDDEN WHEN CLOSED */
 
 #scrollPaper {
   z-index: 7;
@@ -392,14 +403,14 @@ body {
     opacity 1.6s ease;
 }
 
-/* OPEN ANIMATION */
+/* AUTOMATIC OPENING */
 
 #scrollSection.opened #scrollPaper {
   transform: scaleY(1);
   opacity: 1;
 }
 
-/* BOTTOM ROLLER RETURNS TO ORIGINAL PLACE */
+/* BOTTOM ROLL MOVES TO ITS ORIGINAL POSITION */
 
 #scrollSection.opened #scrollBottom {
   transform: translateY(0);
@@ -427,12 +438,13 @@ body {
   height: auto;
 }
 
-/* RED OUTLINE HEART */
+/* RED OUTLINE HEART
+   SLIGHTLY LEFT + BOLD */
 
 #heartMarker {
   position: absolute;
 
-  left: 30%;
+  left: 29%;
   top: 66%;
 
   width: 20%;
@@ -461,9 +473,12 @@ body {
 
   font-family: Arial, sans-serif;
   font-size: 100%;
+  font-weight: bold;
   line-height: 1;
 
   color: #c90024;
+
+  -webkit-text-stroke: .7px #c90024;
 
   text-shadow: none;
   filter: none;
@@ -479,33 +494,33 @@ body {
 @keyframes heartTravel {
 
   0% {
-    left: 30%;
+    left: 29%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(0deg);
   }
 
   15% {
-    left: 30%;
+    left: 29%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(360deg);
   }
 
   35% {
-    left: 42%;
+    left: 41%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(720deg);
   }
 
   45% {
-    left: 42%;
+    left: 41%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1080deg);
   }
 
-  /* THIRD DATE - SLIGHTLY RIGHT */
+  /* THIRD DATE */
 
   65% {
-    left: 52%;
+    left: 51%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
@@ -513,13 +528,13 @@ body {
   /* PAUSE AT THIRD DATE */
 
   85% {
-    left: 52%;
+    left: 51%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
 
   100% {
-    left: 52%;
+    left: 51%;
     top: 66%;
     transform: translate(-50%,-50%) rotate(1800deg);
   }
@@ -702,6 +717,10 @@ body {
   }
 
   #scrollSection.opened .scrollWrap {
+    height: 150vw;
+  }
+
+  .scrollLayer {
     height: 150vw;
   }
 
