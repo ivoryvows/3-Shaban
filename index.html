@@ -277,7 +277,7 @@ body {
 }
 
 /* =========================================
-   CROPPED RUBAB SCROLL (CANVAS PARTS)
+   CROPPED RUBAB SCROLL (TIGHT ROD CROP + SLOW OPEN)
 ========================================= */
 
 #scrollSection {
@@ -302,9 +302,9 @@ body {
   display: block;
   pointer-events: none;
   user-select: none;
-  transition: transform 2.3s cubic-bezier(.22, .61, .36, 1),
-              clip-path 2.3s cubic-bezier(.22, .61, .36, 1),
-              opacity 0.55s ease;
+  transition: transform 4.2s cubic-bezier(.22, .61, .36, 1),
+              clip-path 4.2s cubic-bezier(.22, .61, .36, 1),
+              opacity 0.9s ease;
 }
 
 #rodTopImg {
@@ -314,14 +314,14 @@ body {
 }
 
 #paperImg {
-  top: var(--paper-top, 90px);
+  top: var(--paper-top, 55px);
   z-index: 10;
   opacity: 0;
-  clip-path: inset(48% 0 48% 0);
+  clip-path: inset(50% 0 50% 0);
 }
 
 #rodBottomImg {
-  top: var(--open-bottom-y, 700px);
+  top: var(--open-bottom-y, 760px);
   z-index: 21;
   transform: translateY(var(--closed-bottom-delta, -600px));
 }
@@ -378,13 +378,13 @@ body {
   border: 1px solid rgba(130,75,25,.65);
 }
 
-/* HEART */
+/* HEART (SMALLER SIZE) */
 
 #heartMarker {
   position: absolute;
   left: 29%;
   top: 65%;
-  width: 30%;
+  width: 24%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%,-50%);
   display: flex;
@@ -402,7 +402,7 @@ body {
   align-items: center;
   justify-content: center;
   font-family: Arial, sans-serif;
-  font-size: clamp(40px, 11vw, 70px);
+  font-size: clamp(24px, 7vw, 44px);
   font-weight: 900;
   line-height: 1;
   color: #c90024;
@@ -487,13 +487,19 @@ body {
   background: transparent;
 }
 
-/* VENUE */
+/* VENUE WITH HIDDEN MAP LINK */
 
 #venueSection {
   position: relative;
   width: 100%;
   padding: 20px 10px 30px;
   background: transparent;
+}
+
+.venueLink {
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 .venueFrame {
@@ -701,12 +707,20 @@ body {
 
 <div id="emptySpace"></div>
 
-<!-- VENUE -->
+<!-- VENUE (TAP TO OPEN GOOGLE MAP) -->
 
 <section id="venueSection" class="reveal">
-  <div class="venueFrame">
-    <img id="venueImage" src="venue.JPEG" alt="Venue">
-  </div>
+  <a
+    class="venueLink"
+    href="https://www.google.com/maps/search/?api=1&query=Mehfil+e+Zainabia+Nazimabad+No+1+Karachi"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open Mehfil e Zainabia Nazimabad No 1 Karachi on Google Maps"
+  >
+    <div class="venueFrame">
+      <img id="venueImage" src="venue.JPEG" alt="Venue">
+    </div>
+  </a>
 </section>
 
 <!-- FINAL MESSAGE -->
@@ -757,7 +771,7 @@ const paperImg = document.getElementById("paperImg");
 const rodBottomImg = document.getElementById("rodBottomImg");
 const dateSection = document.getElementById("dateSection");
 
-/* CROP RUBAB.PNG INTO 3 REAL IMAGES USING CANVAS */
+/* CROP RUBAB.PNG INTO 3 TIGHT SLICES (ONLY RODS, NO FLOWERS ON RODS) */
 
 function cropSlice(sourceImg, sy, sh) {
   const canvas = document.createElement("canvas");
@@ -775,10 +789,11 @@ function buildCroppedScroll() {
     const w = srcImg.naturalWidth;
     const h = srcImg.naturalHeight;
 
-    const topH = Math.round(h * 0.13);
-    const paperY = Math.round(h * 0.12);
-    const paperH = Math.round(h * 0.71);
-    const botY = Math.round(h * 0.82);
+    // Tight crop: sirf golden rods (flowers excluded from top & bottom rod slices)
+    const topH = Math.round(h * 0.068);
+    const paperY = Math.round(h * 0.062);
+    const paperH = Math.round(h * 0.798);
+    const botY = Math.round(h * 0.855);
     const botH = h - botY;
 
     rodTopImg.src = cropSlice(srcImg, 0, topH);
@@ -791,15 +806,16 @@ function buildCroppedScroll() {
     const scaledPaperY = paperY * scale;
     const scaledBotY = botY * scale;
     const scaledFullH = h * scale;
+    const centerY = scaledFullH * 0.42;
 
     scrollStage.style.width = stageW + "px";
     scrollStage.style.height = scaledFullH + "px";
     scrollStage.style.setProperty("--paper-top", scaledPaperY + "px");
     scrollStage.style.setProperty("--open-bottom-y", scaledBotY + "px");
-    scrollStage.style.setProperty("--closed-top-y", (scaledFullH * 0.42) + "px");
+    scrollStage.style.setProperty("--closed-top-y", centerY + "px");
     scrollStage.style.setProperty(
       "--closed-bottom-delta",
-      -((scaledBotY - scaledFullH * 0.42) - scaledTopH * 0.75) + "px"
+      -((scaledBotY - centerY) - scaledTopH * 0.82) + "px"
     );
   };
   srcImg.src = "rubab.PNG";
@@ -808,10 +824,11 @@ function buildCroppedScroll() {
 buildCroppedScroll();
 window.addEventListener("resize", buildCroppedScroll);
 
-/* SCROLL LOCK / UNLOCK ON RUBAB SECTION */
+/* SCROLL LOCK: 1 SECOND CLOSED, THEN VERY SLOW OPEN (4.2s), THEN UNLOCK */
 
 let scrollPlayed = false;
 let scrollLockActive = false;
+let openDelayTimer = null;
 let unlockTimer = null;
 
 function stopWheel(e) {
@@ -834,14 +851,19 @@ function lockScrollForOpen() {
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
 
-  scrollSection.classList.add("opened");
+  // 1 second tak band rahe, phir slow open start ho
+  clearTimeout(openDelayTimer);
+  openDelayTimer = setTimeout(() => {
+    scrollSection.classList.add("opened");
+  }, 1000);
 
+  // 1s delay + 4.2s animation + 0.15s buffer = 5350ms baad unlock
   clearTimeout(unlockTimer);
   unlockTimer = setTimeout(() => {
     scrollLockActive = false;
     document.documentElement.style.overflow = "";
     document.body.style.overflow = "";
-  }, 2450);
+  }, 5350);
 }
 
 window.addEventListener("wheel", stopWheel, { passive: false });
@@ -868,13 +890,14 @@ window.addEventListener("scroll", checkScrollTrigger, { passive: true });
 let started = false;
 let birdFrozen = false;
 
-/* OPENING TAP */
+/* OPENING TAP (STARTS MUSIC.MP3 IMMEDIATELY) */
 
 opening.addEventListener("click", async () => {
   if (started) return;
   started = true;
 
   musicBtn.style.display = "block";
+  music.currentTime = 0;
   music.play().catch(() => {});
 
   firstOverlay.classList.add("playing");
@@ -889,7 +912,7 @@ opening.addEventListener("click", async () => {
   }
 });
 
-/* MUSIC */
+/* MUSIC TOGGLE */
 
 musicBtn.addEventListener("click", () => {
   if (music.paused) {
