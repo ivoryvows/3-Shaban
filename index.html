@@ -19,6 +19,8 @@
 :root {
   --gold: #d8b46c;
   --lightGold: #f5dfaa;
+  --maroon: #59001b;
+  --deepMaroon: #350014;
 }
 
 * {
@@ -40,7 +42,9 @@ body {
   background: transparent;
 }
 
-/* CONTINUOUS BACKGROUND IMAGE */
+/* =========================
+   CONTINUOUS BACKGROUND
+========================= */
 
 #background {
   position: fixed;
@@ -58,13 +62,17 @@ body {
   pointer-events: none;
 }
 
-/* GOLD PARTICLES */
+/* =========================
+   GOLD PARTICLES
+========================= */
 
 #particles {
   position: fixed;
   inset: 0;
+
   pointer-events: none;
   overflow: hidden;
+
   z-index: 90;
 }
 
@@ -76,6 +84,7 @@ body {
   height: 2px;
 
   border-radius: 50%;
+
   background: #f8df9c;
 
   box-shadow:
@@ -105,7 +114,9 @@ body {
   }
 }
 
-/* OPENING SCREEN */
+/* =========================
+   OPENING SCREEN
+========================= */
 
 #opening {
   position: fixed;
@@ -120,15 +131,15 @@ body {
 
   background: #350014;
 
-  z-index: 200;
+  z-index: 300;
   overflow: hidden;
 
   opacity: 1;
   visibility: visible;
 
   transition:
-    opacity 1.6s ease,
-    visibility 1.6s ease;
+    opacity 1.5s ease,
+    visibility 1.5s ease;
 }
 
 #opening img {
@@ -158,7 +169,9 @@ body {
   white-space: nowrap;
 
   font-family: Georgia, serif;
+
   font-size: clamp(18px,4.5vw,26px);
+
   letter-spacing: 2px;
 
   color: #f4d99a;
@@ -175,7 +188,79 @@ body {
   50% { opacity: .55; }
 }
 
-/* MUSIC BUTTON */
+/* =========================
+   FIRST VIDEO FULLSCREEN
+========================= */
+
+#firstOverlay {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  z-index: 250;
+
+  overflow: hidden;
+
+  opacity: 1;
+
+  transition: opacity 1.8s ease;
+}
+
+#firstOverlay.playing {
+  display: flex;
+}
+
+#firstOverlay.fade {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* No border, no zoom crop container */
+
+#firstVideo {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  border: none;
+  outline: none;
+
+  background: #000;
+
+  transform: scale(1);
+  transform-origin: center center;
+}
+
+#firstOverlay.zoom #firstVideo {
+  animation: fullscreenZoom 12s linear forwards;
+}
+
+@keyframes fullscreenZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.13);
+  }
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
 
 #musicBtn {
   position: fixed;
@@ -203,7 +288,9 @@ body {
   display: none;
 }
 
-/* VIDEO STAGES */
+/* =========================
+   VIDEO STAGES
+========================= */
 
 .videoStage {
   position: relative;
@@ -217,7 +304,7 @@ body {
   background: transparent;
 }
 
-/* THIN GOLD VIDEO FRAME */
+/* GOLD FRAME */
 
 .videoFrame {
   position: relative;
@@ -226,7 +313,7 @@ body {
 
   overflow: hidden;
 
-  border: 1px solid rgba(225,190,120,.85);
+  border: 1px solid rgba(225,190,120,.9);
 
   box-shadow:
     0 0 8px rgba(214,177,108,.3),
@@ -278,56 +365,37 @@ body {
   background: transparent;
 }
 
-/* FIRST VIDEO */
-
-#firstStage {
-  position: relative;
-  z-index: 3;
-
-  opacity: 1;
-
-  transition: opacity 1.8s ease;
-}
-
-#firstStage.fade {
-  opacity: 0;
-}
-
-#firstVideo {
-  transform: scale(1);
-  transform-origin: center center;
-}
-
-#firstStage.zoom #firstVideo {
-  animation: zoomIn 12s linear forwards;
-}
-
-@keyframes zoomIn {
-  from {
-    transform: scale(1);
-  }
-
-  to {
-    transform: scale(1.13);
-  }
-}
-
-/* BIRD VIDEO */
+/* =========================
+   BIRD VIDEO
+   ALREADY LOADED BEHIND
+========================= */
 
 #birdStage {
   position: relative;
+
+  width: 100%;
+
   z-index: 2;
 
   opacity: 0;
 
-  transition: opacity 2s ease;
+  transition: opacity 1.8s ease;
 }
 
 #birdStage.show {
   opacity: 1;
 }
 
-/* SOFT JOIN UNDER BIRD */
+#birdVideo {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* SOFT BOTTOM JOIN */
 
 .birdBottom {
   height: 100px;
@@ -348,7 +416,9 @@ body {
     );
 }
 
-/* CLOSED SCROLL */
+/* =========================
+   CLOSED SCROLL
+========================= */
 
 #scrollSection {
   position: relative;
@@ -411,7 +481,7 @@ body {
     transform 2.2s cubic-bezier(.2,.75,.25,1);
 }
 
-/* INNER PAPER CLOSED */
+/* PAPER CLOSED */
 
 #scrollPaper {
   z-index: 5;
@@ -429,7 +499,7 @@ body {
     opacity 1.6s ease;
 }
 
-/* OPEN ON SCROLL */
+/* FULL UNFOLD */
 
 #scrollSection.opened #scrollPaper {
   transform: scaleY(1);
@@ -440,7 +510,9 @@ body {
   transform: translateY(0);
 }
 
-/* DATE CALENDAR */
+/* =========================
+   DATE CALENDAR
+========================= */
 
 #dateSection {
   position: relative;
@@ -468,15 +540,15 @@ body {
   height: auto;
 }
 
-/* LARGE OUTLINE HEART */
+/* BIG OUTLINE HEART */
 
 #heartMarker {
   position: absolute;
 
   left: 30%;
-  top: 61.5%;
+  top: 64%;
 
-  width: 12%;
+  width: 16%;
   aspect-ratio: 1 / 1;
 
   transform: translate(-50%,-50%);
@@ -512,10 +584,11 @@ body {
     0 0 3px #fff0bf,
     0 0 7px #d8a855;
 
-  filter: drop-shadow(0 0 3px rgba(218,178,98,.55));
+  filter:
+    drop-shadow(0 0 3px rgba(218,178,98,.55));
 }
 
-/* HEART MOVES 1 -> 2 -> 3 */
+/* HEART 1 -> 2 -> 3 */
 
 #dateSection.animateHeart #heartMarker {
   opacity: 1;
@@ -527,42 +600,44 @@ body {
 
   0% {
     left: 30%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(0deg);
   }
 
   15% {
     left: 30%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(360deg);
   }
 
   35% {
     left: 42%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(720deg);
   }
 
   55% {
     left: 42%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(1080deg);
   }
 
   75% {
     left: 53%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
 
   100% {
     left: 53%;
-    top: 61.5%;
+    top: 64%;
     transform: translate(-50%,-50%) rotate(1800deg);
   }
 }
 
-/* TIME VIDEO */
+/* =========================
+   TIME VIDEO
+========================= */
 
 #timeSection {
   position: relative;
@@ -574,7 +649,9 @@ body {
   background: transparent;
 }
 
-/* MANQABAT KHuwan TITLE */
+/* =========================
+   MANQABAT KHuwan
+========================= */
 
 .manqabatTitle {
   position: relative;
@@ -638,7 +715,9 @@ body {
   right: 12px;
 }
 
-/* RIDA VIDEO */
+/* =========================
+   RIDA VIDEO
+========================= */
 
 #ridaSection {
   position: relative;
@@ -659,16 +738,67 @@ body {
   background: transparent;
 }
 
-/* VENUE */
+/* =========================
+   VENUE GOLD FRAME
+========================= */
 
 #venueSection {
   position: relative;
 
   width: 100%;
 
-  padding: 20px 0 30px;
+  padding: 20px 10px 30px;
 
   background: transparent;
+}
+
+.venueFrame {
+  position: relative;
+
+  width: 100%;
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(225,190,120,.9);
+
+  box-shadow:
+    0 0 8px rgba(214,177,108,.3),
+    0 0 22px rgba(95,33,44,.3),
+    inset 0 0 8px rgba(214,177,108,.2);
+}
+
+.venueFrame::before,
+.venueFrame::after {
+  content: "";
+
+  position: absolute;
+
+  width: 25px;
+  height: 25px;
+
+  z-index: 5;
+
+  pointer-events: none;
+
+  border-color: #f1d28c;
+  border-style: solid;
+}
+
+.venueFrame::before {
+  top: 4px;
+  left: 4px;
+
+  border-width: 1px 0 0 1px;
+}
+
+.venueFrame::after {
+  bottom: 4px;
+  right: 4px;
+
+  border-width: 0 1px 1px 0;
 }
 
 #venueImage {
@@ -678,7 +808,9 @@ body {
   height: auto;
 }
 
-/* ONLY FINAL SHIRKAT MESSAGE */
+/* =========================
+   FINAL MAROON MESSAGE
+========================= */
 
 #closing {
   position: relative;
@@ -720,13 +852,15 @@ body {
 
   line-height: 1.7;
 
-  color: #e5c17b;
+  color: #650020;
 
   text-shadow:
-    0 0 12px rgba(214,177,108,.35);
+    0 1px 1px rgba(255,220,170,.35);
 }
 
-/* SCROLL REVEAL */
+/* =========================
+   REVEAL
+========================= */
 
 .reveal {
   opacity: 0;
@@ -744,7 +878,9 @@ body {
   transform: translateY(0);
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:600px) {
 
@@ -774,6 +910,10 @@ body {
     padding: 12px 10px;
   }
 
+  #venueSection {
+    padding: 15px 7px 25px;
+  }
+
   #closing {
     padding: 45px 18px 80px;
   }
@@ -789,7 +929,7 @@ body {
 
 <div id="background"></div>
 
-<!-- GOLD PARTICLES -->
+<!-- PARTICLES -->
 
 <div id="particles"></div>
 
@@ -808,6 +948,21 @@ body {
 
 </div>
 
+<!-- FULLSCREEN FIRST VIDEO -->
+
+<div id="firstOverlay">
+
+  <video
+    id="firstVideo"
+    src="first.mov"
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    muted
+  ></video>
+
+</div>
+
 <!-- MUSIC -->
 
 <audio
@@ -821,26 +976,7 @@ body {
   ♫
 </button>
 
-<!-- FIRST VIDEO -->
-
-<section id="firstStage" class="videoStage">
-
-  <div class="videoFrame">
-
-    <video
-      id="firstVideo"
-      src="first.mov"
-      playsinline
-      webkit-playsinline
-      preload="auto"
-      muted
-    ></video>
-
-  </div>
-
-</section>
-
-<!-- BIRD VIDEO -->
+<!-- BIRD VIDEO ALREADY PRESENT BEHIND FIRST -->
 
 <section id="birdStage" class="videoStage">
 
@@ -878,7 +1014,7 @@ body {
       id="scrollPaper"
       class="scrollLayer"
       src="rubab.PNG"
-      alt="Original invitation scroll"
+      alt="Invitation scroll"
     >
 
     <img
@@ -976,15 +1112,19 @@ body {
 
 <section id="venueSection" class="reveal">
 
-  <img
-    id="venueImage"
-    src="venue.JPEG"
-    alt="Venue"
-  >
+  <div class="venueFrame">
+
+    <img
+      id="venueImage"
+      src="venue.JPEG"
+      alt="Venue"
+    >
+
+  </div>
 
 </section>
 
-<!-- FINAL SHIRKAT MESSAGE -->
+<!-- FINAL MESSAGE -->
 
 <section id="closing" class="reveal">
 
@@ -1001,9 +1141,12 @@ body {
 
 <script>
 
-/* GOLD PARTICLES */
+/* =========================
+   GOLD PARTICLES
+========================= */
 
-const particles = document.getElementById("particles");
+const particles =
+  document.getElementById("particles");
 
 for (let i = 0; i < 35; i++) {
 
@@ -1011,7 +1154,8 @@ for (let i = 0; i < 35; i++) {
 
   p.className = "particle";
 
-  p.style.left = Math.random() * 100 + "%";
+  p.style.left =
+    Math.random() * 100 + "%";
 
   p.style.animationDuration =
     (9 + Math.random() * 14) + "s";
@@ -1022,7 +1166,8 @@ for (let i = 0; i < 35; i++) {
   p.style.opacity =
     (.15 + Math.random() * .5);
 
-  const size = Math.random() > .7 ? 3 : 2;
+  const size =
+    Math.random() > .7 ? 3 : 2;
 
   p.style.width = size + "px";
   p.style.height = size + "px";
@@ -1031,22 +1176,24 @@ for (let i = 0; i < 35; i++) {
 
 }
 
-/* ELEMENTS */
+/* =========================
+   ELEMENTS
+========================= */
 
 const opening =
   document.getElementById("opening");
+
+const firstOverlay =
+  document.getElementById("firstOverlay");
+
+const firstVideo =
+  document.getElementById("firstVideo");
 
 const music =
   document.getElementById("music");
 
 const musicBtn =
   document.getElementById("musicBtn");
-
-const firstStage =
-  document.getElementById("firstStage");
-
-const firstVideo =
-  document.getElementById("firstVideo");
 
 const birdStage =
   document.getElementById("birdStage");
@@ -1063,7 +1210,9 @@ const dateSection =
 let started = false;
 let birdFrozen = false;
 
-/* OPENING TAP */
+/* =========================
+   TAP OPENING
+========================= */
 
 opening.addEventListener("click", async () => {
 
@@ -1075,9 +1224,11 @@ opening.addEventListener("click", async () => {
 
   music.play().catch(() => {});
 
-  opening.classList.add("hide");
+  firstOverlay.classList.add("playing");
 
-  firstStage.classList.add("zoom");
+  firstOverlay.classList.add("zoom");
+
+  opening.classList.add("hide");
 
   try {
 
@@ -1093,7 +1244,9 @@ opening.addEventListener("click", async () => {
 
 });
 
-/* MUSIC BUTTON */
+/* =========================
+   MUSIC CONTROL
+========================= */
 
 musicBtn.addEventListener("click", () => {
 
@@ -1113,13 +1266,24 @@ musicBtn.addEventListener("click", () => {
 
 });
 
-/* FIRST VIDEO -> BIRD */
+/* =========================
+   FIRST VIDEO END
+   BIRD REVEAL BEHIND
+========================= */
 
 firstVideo.addEventListener("ended", async () => {
 
-  firstStage.classList.add("fade");
+  /*
+    Bird is already present in the page
+    and its video is preloaded.
+  */
 
   birdStage.classList.add("show");
+
+  /*
+    Start bird video first so there is
+    no blank gap during transition.
+  */
 
   try {
 
@@ -1133,15 +1297,25 @@ firstVideo.addEventListener("ended", async () => {
 
   }
 
+  /*
+    Fade fullscreen first video away.
+  */
+
+  firstOverlay.classList.add("fade");
+
   setTimeout(() => {
 
-    firstStage.style.display = "none";
+    firstOverlay.classList.remove("playing");
+
+    firstOverlay.style.display = "none";
 
   }, 1800);
 
 });
 
-/* BIRD FREEZE LAST SECOND */
+/* =========================
+   BIRD FREEZE LAST SECOND
+========================= */
 
 birdVideo.addEventListener("timeupdate", () => {
 
@@ -1162,7 +1336,9 @@ birdVideo.addEventListener("timeupdate", () => {
 
 });
 
-/* SCROLL OPENS SCROLL */
+/* =========================
+   SCROLL OPENS SCROLL
+========================= */
 
 const scrollObserver =
   new IntersectionObserver(
@@ -1188,7 +1364,9 @@ const scrollObserver =
 
 scrollObserver.observe(scrollSection);
 
-/* HEART ANIMATION */
+/* =========================
+   HEART ANIMATION
+========================= */
 
 let heartStarted = false;
 
@@ -1198,7 +1376,10 @@ const heartObserver =
 
       entries.forEach(entry => {
 
-        if (entry.isIntersecting && !heartStarted) {
+        if (
+          entry.isIntersecting &&
+          !heartStarted
+        ) {
 
           heartStarted = true;
 
@@ -1218,7 +1399,9 @@ const heartObserver =
 
 heartObserver.observe(dateSection);
 
-/* REVEAL SECTIONS */
+/* =========================
+   REVEAL SECTIONS
+========================= */
 
 const revealObserver =
   new IntersectionObserver(
@@ -1248,7 +1431,9 @@ document
 
   });
 
-/* VIDEOS PLAY WHEN SCROLLED INTO VIEW */
+/* =========================
+   VIDEOS PLAY ON SCROLL
+========================= */
 
 function setupScrollVideo(video) {
 
