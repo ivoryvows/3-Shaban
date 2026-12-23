@@ -280,9 +280,10 @@ body {
   background: linear-gradient(to bottom, transparent, rgba(255,255,255,.025), transparent);
 }
 
-/* ==================================
-   CLOSED SCROLL WITH ROLLED LOOK
-================================== */
+/* =========================================
+   ORIGINAL RUBAB.PNG CLOSED SCROLL
+   RODS CLOSE TOGETHER - PAPER REVEALS ON SCROLL
+========================================= */
 
 #scrollSection {
   position: relative;
@@ -292,24 +293,28 @@ body {
   background: transparent;
 }
 
+/* CLOSED ROLL */
+
 .scrollWrap {
   position: relative;
   width: 100%;
   max-width: 650px;
-  height: 155px;
+  height: 125px;
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
-  transition: height 2.5s cubic-bezier(.2,.75,.25,1);
+
+  transition:
+    height 2.7s cubic-bezier(.2,.75,.25,1);
 }
 
-/* FULL OPEN HEIGHT */
+/* OPEN HEIGHT */
 
 #scrollSection.opened .scrollWrap {
   height: min(150vw, 975px);
 }
 
-/* IMAGE LAYER */
+/* SAME ORIGINAL IMAGE SIZE FOR ALL LAYERS */
 
 .scrollLayer {
   position: absolute;
@@ -322,111 +327,51 @@ body {
   pointer-events: none;
 }
 
-/* HIDDEN PAPER UNTIL OPEN */
-
-#scrollPaper {
-  z-index: 1;
-  clip-path: inset(0 0 0 0);
-  opacity: 0;
-  transform: scaleY(.03);
-  transform-origin: center top;
-  transition:
-    opacity 1.4s ease,
-    transform 2.5s cubic-bezier(.2,.75,.25,1);
-}
-
-/* CLOSED SCROLL TOP ROLL */
+/* TOP ROD */
 
 #scrollTop {
-  z-index: 5;
-  opacity: 0;
-  clip-path: inset(0 0 88% 0);
-  transition: opacity 1.2s ease;
+  z-index: 8;
+  clip-path: inset(0 0 87% 0);
+  transform: translateY(0);
 }
 
-/* CLOSED SCROLL BOTTOM ROLL */
+/* ORIGINAL FULL INVITATION PAPER */
+
+#scrollPaper {
+  z-index: 5;
+  clip-path: inset(0 0 0 0);
+
+  transform: scaleY(.015);
+  transform-origin: center top;
+
+  opacity: 0;
+
+  transition:
+    transform 2.7s cubic-bezier(.2,.75,.25,1),
+    opacity 1.5s ease;
+}
+
+/* BOTTOM ROD */
 
 #scrollBottom {
-  z-index: 6;
-  opacity: 0;
-  clip-path: inset(88% 0 0 0);
+  z-index: 9;
+  clip-path: inset(87% 0 0 0);
+
   transform: translateY(-78%);
+
   transition:
-    transform 2.5s cubic-bezier(.2,.75,.25,1),
-    opacity 1.2s ease;
+    transform 2.7s cubic-bezier(.2,.75,.25,1);
 }
 
-/* FAUX CLOSED ROLL — ALWAYS VISIBLE BEFORE OPEN */
-
-.scrollWrap::before {
-  content: "";
-  position: absolute;
-  z-index: 10;
-  top: 35px;
-  left: 3%;
-  width: 94%;
-  height: 82px;
-  border-radius: 45px;
-  background:
-    linear-gradient(
-      180deg,
-      #6a3b19 0%,
-      #d9b879 8%,
-      #f4e4bd 18%,
-      #c9a36a 35%,
-      #f5e8c8 50%,
-      #b68b4f 72%,
-      #f1dba9 88%,
-      #68401f 100%
-    );
-  border: 2px solid #b58b4c;
-  box-shadow:
-    0 7px 12px rgba(20,0,8,.45),
-    inset 0 3px 5px rgba(255,255,255,.7),
-    inset 0 -5px 7px rgba(70,25,5,.35);
-  transition:
-    opacity 1.2s ease,
-    transform 2.5s cubic-bezier(.2,.75,.25,1);
-}
-
-/* GOLD ROLL END CAPS */
-
-.scrollWrap::after {
-  content: "";
-  position: absolute;
-  z-index: 11;
-  top: 28px;
-  left: 1%;
-  width: 98%;
-  height: 96px;
-  border-radius: 50px;
-  border-left: 7px solid #e3c27f;
-  border-right: 7px solid #e3c27f;
-  border-top: 3px solid #b88b4c;
-  border-bottom: 3px solid #8a572b;
-  box-shadow:
-    inset 0 0 8px rgba(70,20,0,.45),
-    0 4px 7px rgba(20,0,8,.35);
-  pointer-events: none;
-  transition: opacity 1.2s ease;
-}
-
-/* OPEN STATE */
+/* OPEN ANIMATION */
 
 #scrollSection.opened #scrollPaper {
-  opacity: 1;
   transform: scaleY(1);
-}
-
-#scrollSection.opened #scrollTop,
-#scrollSection.opened #scrollBottom {
   opacity: 1;
 }
 
-#scrollSection.opened .scrollWrap::before,
-#scrollSection.opened .scrollWrap::after {
-  opacity: 0;
-  pointer-events: none;
+#scrollSection.opened #scrollBottom {
+  transform: translateY(0);
 }
 
 /* DATE IMAGE IN GOLD FRAME */
@@ -470,18 +415,22 @@ body {
   border: 1px solid rgba(130,75,25,.65);
 }
 
-/* HEART — A LITTLE BIGGER + BOLD */
+/* HEART - SLIGHTLY BIGGER */
 
 #heartMarker {
   position: absolute;
   left: 29%;
-  top: 66%;
-  width: 23%;
+  top: 65%;
+
+  width: 30%;
   aspect-ratio: 1 / 1;
+
   transform: translate(-50%,-50%);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   opacity: 0;
   z-index: 4;
   pointer-events: none;
@@ -490,15 +439,19 @@ body {
 .heartOutline {
   position: absolute;
   inset: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   font-family: Arial, sans-serif;
-  font-size: 100%;
+  font-size: clamp(40px, 11vw, 70px);
   font-weight: 900;
   line-height: 1;
+
   color: #c90024;
   -webkit-text-stroke: 1px #c90024;
+
   text-shadow: none;
   filter: none;
 }
@@ -513,37 +466,43 @@ body {
 @keyframes heartTravel {
   0% {
     left: 29%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(0deg);
   }
+
   15% {
     left: 29%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(360deg);
   }
+
   35% {
     left: 41%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(720deg);
   }
+
   45% {
     left: 41%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(1080deg);
   }
+
   65% {
     left: 51%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
+
   85% {
     left: 51%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(1440deg);
   }
+
   100% {
     left: 51%;
-    top: 66%;
+    top: 65%;
     transform: translate(-50%,-50%) rotate(1800deg);
   }
 }
@@ -699,12 +658,13 @@ body {
 /* MOBILE */
 
 @media(max-width:600px) {
+
   #scrollSection {
     padding: 25px 0 35px;
   }
 
   .scrollWrap {
-    height: 135px;
+    height: 115px;
   }
 
   #scrollSection.opened .scrollWrap {
@@ -713,16 +673,6 @@ body {
 
   .scrollLayer {
     height: 150vw;
-  }
-
-  .scrollWrap::before {
-    top: 28px;
-    height: 76px;
-  }
-
-  .scrollWrap::after {
-    top: 22px;
-    height: 90px;
   }
 
   #dateSection {
@@ -805,16 +755,31 @@ body {
 
 <div class="birdBottom"></div>
 
-<!-- CLOSED SCROLL -->
+<!-- CLOSED ORIGINAL IMAGE SCROLL -->
 
 <section id="scrollSection">
   <div class="scrollWrap">
 
-    <img id="scrollTop" class="scrollLayer" src="rubab.PNG" alt="">
+    <img
+      id="scrollTop"
+      class="scrollLayer"
+      src="rubab.PNG"
+      alt=""
+    >
 
-    <img id="scrollPaper" class="scrollLayer" src="rubab.PNG" alt="Invitation scroll">
+    <img
+      id="scrollPaper"
+      class="scrollLayer"
+      src="rubab.PNG"
+      alt="Invitation scroll"
+    >
 
-    <img id="scrollBottom" class="scrollLayer" src="rubab.PNG" alt="">
+    <img
+      id="scrollBottom"
+      class="scrollLayer"
+      src="rubab.PNG"
+      alt=""
+    >
 
   </div>
 </section>
