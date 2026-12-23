@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -281,10 +280,10 @@ body {
 }
 
 /* =========================================
-   RUBAB PNG - AUTO OPEN ON SCROLL
-   CLOSED: ROLLS CLOSE TOGETHER
-   OPEN: TOP MOVES UP, BOTTOM MOVES DOWN
-   PAPER EXPANDS SMOOTHLY
+   RUBAB PNG - CLOSED TO OPEN
+   TOP ROD CROP = 12%
+   BOTTOM ROD CROP = 16%
+   FULL IMAGE PROPORTIONS PRESERVED
 ========================================= */
 
 #scrollSection {
@@ -295,7 +294,7 @@ body {
   background: transparent;
 }
 
-/* CLOSED ROLL */
+/* SCROLL WRAPPER */
 
 .scrollWrap {
   position: relative;
@@ -305,48 +304,48 @@ body {
   margin: 0 auto;
   overflow: hidden;
   isolation: isolate;
-
   transition:
     height 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* OPEN HEIGHT */
+/* OPENED FULL IMAGE HEIGHT
+   IMAGE ASPECT RATIO APPROX 832:1472 */
 
 #scrollSection.opened .scrollWrap {
-  height: min(150vw, 975px);
+  height: min(176.9vw, 1150px);
 }
 
-/* ORIGINAL IMAGE SIZE FOR ALL LAYERS */
+/* ALL IMAGE LAYERS */
 
 .scrollLayer {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: min(150vw, 975px);
+  height: min(176.9vw, 1150px);
   display: block;
   object-fit: fill;
   pointer-events: none;
   user-select: none;
 }
 
-/* TOP ROLL */
+/* TOP ROD
+   SHOW TOP 12% OF IMAGE */
 
 #scrollTop {
   z-index: 8;
-  clip-path: inset(0 0 87% 0);
-
+  clip-path: inset(0 0 88% 0);
   transform: translateY(0);
 
   transition:
     transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* PAPER */
+/* INNER PAPER */
 
 #scrollPaper {
   z-index: 5;
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(12% 0 16% 0);
 
   transform: scaleY(.015);
   transform-origin: center top;
@@ -358,19 +357,21 @@ body {
     opacity 1.7s ease;
 }
 
-/* BOTTOM ROLL */
+/* BOTTOM ROD
+   SHOW BOTTOM 16% OF IMAGE */
 
 #scrollBottom {
   z-index: 9;
-  clip-path: inset(87% 0 0 0);
+  clip-path: inset(84% 0 0 0);
 
-  transform: translateY(-78%);
+  /* Move bottom rod up beside top rod while closed */
+  transform: translateY(-72%);
 
   transition:
     transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* AUTOMATIC OPEN ANIMATION */
+/* AUTOMATIC OPEN */
 
 #scrollSection.opened #scrollTop {
   transform: translateY(-7%);
@@ -432,16 +433,12 @@ body {
   position: absolute;
   left: 29%;
   top: 65%;
-
   width: 30%;
   aspect-ratio: 1 / 1;
-
   transform: translate(-50%,-50%);
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   opacity: 0;
   z-index: 4;
   pointer-events: none;
@@ -450,19 +447,15 @@ body {
 .heartOutline {
   position: absolute;
   inset: 0;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   font-family: Arial, sans-serif;
   font-size: clamp(40px, 11vw, 70px);
   font-weight: 900;
   line-height: 1;
-
   color: #c90024;
   -webkit-text-stroke: 1px #c90024;
-
   text-shadow: none;
   filter: none;
 }
@@ -679,11 +672,11 @@ body {
   }
 
   #scrollSection.opened .scrollWrap {
-    height: 150vw;
+    height: 176.9vw;
   }
 
   .scrollLayer {
-    height: 150vw;
+    height: 176.9vw;
   }
 
   #dateSection {
@@ -980,7 +973,7 @@ const scrollObserver = new IntersectionObserver(
       if (entry.isIntersecting && !scrollOpened) {
         scrollOpened = true;
 
-        /* Automatically open the Rubab */
+        /* Automatically open Rubab */
         scrollSection.classList.add("opened");
 
         /* Stop observing after it opens */
