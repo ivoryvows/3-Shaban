@@ -281,8 +281,10 @@ body {
 }
 
 /* =========================================
-   ORIGINAL RUBAB.PNG CLOSED SCROLL
-   RODS CLOSE TOGETHER - PAPER REVEALS ON SCROLL
+   RUBAB PNG - AUTO OPEN ON SCROLL
+   CLOSED: ROLLS CLOSE TOGETHER
+   OPEN: TOP MOVES UP, BOTTOM MOVES DOWN
+   PAPER EXPANDS SMOOTHLY
 ========================================= */
 
 #scrollSection {
@@ -305,7 +307,7 @@ body {
   isolation: isolate;
 
   transition:
-    height 2.7s cubic-bezier(.2,.75,.25,1);
+    height 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
 /* OPEN HEIGHT */
@@ -314,7 +316,7 @@ body {
   height: min(150vw, 975px);
 }
 
-/* SAME ORIGINAL IMAGE SIZE FOR ALL LAYERS */
+/* ORIGINAL IMAGE SIZE FOR ALL LAYERS */
 
 .scrollLayer {
   position: absolute;
@@ -325,17 +327,22 @@ body {
   display: block;
   object-fit: fill;
   pointer-events: none;
+  user-select: none;
 }
 
-/* TOP ROD */
+/* TOP ROLL */
 
 #scrollTop {
   z-index: 8;
   clip-path: inset(0 0 87% 0);
+
   transform: translateY(0);
+
+  transition:
+    transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* ORIGINAL FULL INVITATION PAPER */
+/* PAPER */
 
 #scrollPaper {
   z-index: 5;
@@ -347,11 +354,11 @@ body {
   opacity: 0;
 
   transition:
-    transform 2.7s cubic-bezier(.2,.75,.25,1),
-    opacity 1.5s ease;
+    transform 2.8s cubic-bezier(.2,.75,.25,1),
+    opacity 1.7s ease;
 }
 
-/* BOTTOM ROD */
+/* BOTTOM ROLL */
 
 #scrollBottom {
   z-index: 9;
@@ -360,10 +367,14 @@ body {
   transform: translateY(-78%);
 
   transition:
-    transform 2.7s cubic-bezier(.2,.75,.25,1);
+    transform 2.8s cubic-bezier(.2,.75,.25,1);
 }
 
-/* OPEN ANIMATION */
+/* AUTOMATIC OPEN ANIMATION */
+
+#scrollSection.opened #scrollTop {
+  transform: translateY(-7%);
+}
 
 #scrollSection.opened #scrollPaper {
   transform: scaleY(1);
@@ -415,7 +426,7 @@ body {
   border: 1px solid rgba(130,75,25,.65);
 }
 
-/* HEART - SLIGHTLY BIGGER */
+/* HEART */
 
 #heartMarker {
   position: absolute;
@@ -755,7 +766,7 @@ body {
 
 <div class="birdBottom"></div>
 
-<!-- CLOSED ORIGINAL IMAGE SCROLL -->
+<!-- RUBAB CLOSED SCROLL -->
 
 <section id="scrollSection">
   <div class="scrollWrap">
@@ -959,7 +970,7 @@ birdVideo.addEventListener("timeupdate", () => {
   }
 });
 
-/* SCROLL OPENS WHEN REACHED */
+/* RUBAB AUTO OPENS WHEN SCROLL SECTION ENTERS VIEW */
 
 let scrollOpened = false;
 
@@ -968,12 +979,18 @@ const scrollObserver = new IntersectionObserver(
     entries.forEach(entry => {
       if (entry.isIntersecting && !scrollOpened) {
         scrollOpened = true;
+
+        /* Automatically open the Rubab */
         scrollSection.classList.add("opened");
+
+        /* Stop observing after it opens */
         scrollObserver.unobserve(scrollSection);
       }
     });
   },
-  { threshold: .25 }
+  {
+    threshold: 0.15
+  }
 );
 
 scrollObserver.observe(scrollSection);
