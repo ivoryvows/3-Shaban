@@ -277,7 +277,7 @@ body {
 }
 
 /* =========================================
-   CROPPED RUBAB SCROLL (TIGHT ROD CROP + SLOW OPEN)
+   CROPPED RUBAB SCROLL (BALANCED ROD CROP + SLOW OPEN/CLOSE)
 ========================================= */
 
 #scrollSection {
@@ -314,14 +314,14 @@ body {
 }
 
 #paperImg {
-  top: var(--paper-top, 55px);
+  top: var(--paper-top, 80px);
   z-index: 10;
   opacity: 0;
   clip-path: inset(50% 0 50% 0);
 }
 
 #rodBottomImg {
-  top: var(--open-bottom-y, 760px);
+  top: var(--open-bottom-y, 740px);
   z-index: 21;
   transform: translateY(var(--closed-bottom-delta, -600px));
 }
@@ -411,7 +411,7 @@ body {
   filter: none;
 }
 
-/* HEART TRAVEL */
+/* HEART TRAVEL (1 -> 2 -> 3rd LOCKED) */
 
 #dateSection.animateHeart #heartMarker {
   opacity: 1;
@@ -771,7 +771,7 @@ const paperImg = document.getElementById("paperImg");
 const rodBottomImg = document.getElementById("rodBottomImg");
 const dateSection = document.getElementById("dateSection");
 
-/* CROP RUBAB.PNG INTO 3 TIGHT SLICES (ONLY RODS, NO FLOWERS ON RODS) */
+/* CROP RUBAB.PNG INTO 3 BALANCED SLICES */
 
 function cropSlice(sourceImg, sy, sh) {
   const canvas = document.createElement("canvas");
@@ -789,11 +789,10 @@ function buildCroppedScroll() {
     const w = srcImg.naturalWidth;
     const h = srcImg.naturalHeight;
 
-    // Tight crop: sirf golden rods (flowers excluded from top & bottom rod slices)
-    const topH = Math.round(h * 0.068);
-    const paperY = Math.round(h * 0.062);
-    const paperH = Math.round(h * 0.798);
-    const botY = Math.round(h * 0.855);
+    const topH = Math.round(h * 0.105);
+    const paperY = Math.round(h * 0.098);
+    const paperH = Math.round(h * 0.745);
+    const botY = Math.round(h * 0.835);
     const botH = h - botY;
 
     rodTopImg.src = cropSlice(srcImg, 0, topH);
@@ -824,12 +823,12 @@ function buildCroppedScroll() {
 buildCroppedScroll();
 window.addEventListener("resize", buildCroppedScroll);
 
-/* SCROLL LOCK: 1 SECOND CLOSED, THEN VERY SLOW OPEN (4.2s), THEN UNLOCK */
+/* SCROLL LOCK: 1s CLOSED -> SLOW OPEN -> UNLOCK; CLOSE WHEN SCROLLING PAST */
 
-let scrollPlayed = false;
 let scrollLockActive = false;
 let openDelayTimer = null;
 let unlockTimer = null;
+let scrollCooldown = false;
 
 function stopWheel(e) {
   if (scrollLockActive) e.preventDefault();
@@ -851,13 +850,11 @@ function lockScrollForOpen() {
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
 
-  // 1 second tak band rahe, phir slow open start ho
   clearTimeout(openDelayTimer);
   openDelayTimer = setTimeout(() => {
     scrollSection.classList.add("opened");
   }, 1000);
 
-  // 1s delay + 4.2s animation + 0.15s buffer = 5350ms baad unlock
   clearTimeout(unlockTimer);
   unlockTimer = setTimeout(() => {
     scrollLockActive = false;
@@ -870,20 +867,39 @@ window.addEventListener("wheel", stopWheel, { passive: false });
 window.addEventListener("touchmove", stopTouch, { passive: false });
 window.addEventListener("keydown", stopKeys, { passive: false });
 
-function checkScrollTrigger() {
-  if (scrollPlayed) return;
+function handleScrollState() {
   const rect = scrollSection.getBoundingClientRect();
   const vh = window.innerHeight || document.documentElement.clientHeight;
-  const sectionCenter = rect.top + rect.height / 2;
 
-  if (rect.top < vh * 0.65 && sectionCenter > vh * 0.15) {
-    scrollPlayed = true;
+  // Neeche scroll kar ke section se guzar jaye to wapis band
+  if (rect.bottom < vh * 0.12) {
+    clearTimeout(openDelayTimer);
+    scrollSection.classList.remove("opened");
+    return;
+  }
+
+  // Upar se wapis aaye to bhi band state mein aakar reopen ho
+  if (rect.top > vh * 0.92) {
+    clearTimeout(openDelayTimer);
+    scrollSection.classList.remove("opened");
+    scrollCooldown = false;
+    return;
+  }
+
+  const sectionCenter = rect.top + rect.height / 2;
+  if (
+    !scrollCooldown &&
+    !scrollSection.classList.contains("opened") &&
+    rect.top < vh * 0.65 &&
+    sectionCenter > vh * 0.15
+  ) {
+    scrollCooldown = true;
     scrollSection.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(lockScrollForOpen, 220);
   }
 }
 
-window.addEventListener("scroll", checkScrollTrigger, { passive: true });
+window.addEventListener("scroll", handleScrollState, { passive: true });
 
 /* START STATE */
 
@@ -958,21 +974,21 @@ birdVideo.addEventListener("timeupdate", () => {
   }
 });
 
-/* HEART ANIMATION */
-
-let heartStarted = false;
+/* HEART ANIMATION (REPLAYS 1 -> 2 -> 3rd LOCKED ON RE-ENTRY) */
 
 const heartObserver = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && !heartStarted) {
-        heartStarted = true;
+      if (entry.isIntersecting) {
+        dateSection.classList.remove("animateHeart");
+        void dateSection.offsetWidth;
         dateSection.classList.add("animateHeart");
-        heartObserver.unobserve(dateSection);
+      } else {
+        dateSection.classList.remove("animateHeart");
       }
     });
   },
-  { threshold: .35 }
+  { threshold: 0.35 }
 );
 
 heartObserver.observe(dateSection);
