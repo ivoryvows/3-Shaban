@@ -277,7 +277,9 @@ body {
 }
 
 /* =========================================
-   RUBAB SCROLL (STRICT CLOSED -> OPEN)
+   RUBAB SCROLL
+   CLOSED: BOTH ROLLER HEADS TOGETHER
+   OPEN: UNROLLS DOWN ON SCROLL
 ========================================= */
 
 #scrollSection {
@@ -292,16 +294,14 @@ body {
   position: relative;
   width: min(100%, 650px);
   margin: 0 auto;
-  height: var(--closed-height, 110px);
-  max-height: var(--closed-height, 110px);
+  height: var(--closed-height, 150px);
   overflow: hidden;
-  border-radius: 14px;
-  transition: height 2.4s cubic-bezier(.22, .61, .36, 1), max-height 2.4s cubic-bezier(.22, .61, .36, 1);
+  isolation: isolate;
+  transition: height 2.7s cubic-bezier(.2, .75, .25, 1);
 }
 
 #scrollSection.opened .scrollWrap {
   height: var(--image-height, 1000px);
-  max-height: var(--image-height, 1000px);
 }
 
 .scrollLayer {
@@ -316,37 +316,41 @@ body {
   user-select: none;
 }
 
-/* Closed state: sirf upar wala roller nazar aaye */
+/* TOP ROLLER HEAD */
 #scrollTop {
-  z-index: 3;
+  z-index: 12;
   -webkit-clip-path: inset(0 0 85% 0);
   clip-path: inset(0 0 85% 0);
 }
 
-/* Jab tak .opened na ho, paper aur bottom bilkul render na hon */
-#scrollPaper,
-#scrollBottom {
-  display: none;
-  opacity: 0;
-  transition: opacity 0.6s ease 0.25s;
-}
-
+/* MIDDLE INVITATION PAPER */
 #scrollPaper {
-  z-index: 1;
-  -webkit-clip-path: inset(12% 0 14% 0);
-  clip-path: inset(12% 0 14% 0);
+  z-index: 5;
+  -webkit-clip-path: inset(11% 0 13% 0);
+  clip-path: inset(11% 0 13% 0);
+  opacity: 0;
+  transform: translateY(calc(-1 * (var(--image-height, 1000px) - var(--closed-height, 150px))));
+  transition:
+    transform 2.7s cubic-bezier(.2, .75, .25, 1),
+    opacity 0.6s ease;
 }
 
+#scrollSection.opened #scrollPaper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* BOTTOM ROLLER HEAD: CLOSED MEIN TOP ROLLER KE SAATH MILA HUA */
 #scrollBottom {
-  z-index: 2;
+  z-index: 13;
   -webkit-clip-path: inset(82% 0 0 0);
   clip-path: inset(82% 0 0 0);
+  transform: translateY(calc(-1 * (var(--image-height, 1000px) - var(--closed-height, 150px))));
+  transition: transform 2.7s cubic-bezier(.2, .75, .25, 1);
 }
 
-#scrollSection.opened #scrollPaper,
 #scrollSection.opened #scrollBottom {
-  display: block;
-  opacity: 1;
+  transform: translateY(0);
 }
 
 /* DATE IMAGE */
@@ -829,7 +833,7 @@ function setRubabDimensions() {
   img.onload = function() {
     const maxWidth = Math.min(window.innerWidth, 650);
     const fullHeight = maxWidth * (img.naturalHeight / img.naturalWidth);
-    const closedHeight = Math.max(90, fullHeight * 0.14);
+    const closedHeight = Math.max(115, fullHeight * 0.22);
 
     scrollWrap.style.width = maxWidth + "px";
     scrollWrap.style.setProperty("--image-height", fullHeight + "px");
@@ -914,21 +918,18 @@ birdVideo.addEventListener("timeupdate", () => {
   }
 });
 
-/* RUBAB AUTOMATIC OPEN WHEN IT ENTERS VIEW AFTER USER SCROLL */
-
-let userScrolled = false;
-window.addEventListener("scroll", () => { userScrolled = true; }, { passive: true });
+/* RUBAB AUTOMATIC OPEN ON SCROLL */
 
 const scrollObserver = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
-      if (userScrolled && entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+      if (entry.isIntersecting) {
         scrollSection.classList.add("opened");
         scrollObserver.unobserve(scrollSection);
       }
     });
   },
-  { threshold: [0, 0.45] }
+  { threshold: 0.25 }
 );
 
 scrollObserver.observe(scrollSection);
