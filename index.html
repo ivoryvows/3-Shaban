@@ -279,16 +279,8 @@ body {
 
 /* =========================================
    RUBAB ROLL
-   CLOSED:
-   TOP ROD + BOTTOM ROD TOGETHER
-   MIDDLE PAPER HIDDEN
-
-   OPEN:
-   TOP ROD STAYS ABOVE
-   PAPER REVEALS
-   BOTTOM ROD MOVES DOWN
-
-   ORIGINAL IMAGE RATIO PRESERVED
+   CLOSED: RODS TOGETHER, PAPER HIDDEN
+   OPEN: FULL IMAGE REVEALED ON SCROLL
 ========================================= */
 
 #scrollSection {
@@ -299,7 +291,7 @@ body {
   background: transparent;
 }
 
-/* ROLL WRAPPER */
+/* WRAPPER - CLOSED HEIGHT */
 
 .scrollWrap {
   position: relative;
@@ -313,13 +305,13 @@ body {
     height 3s cubic-bezier(.2,.75,.25,1);
 }
 
-/* FULL OPEN HEIGHT */
+/* FULL HEIGHT WHEN OPEN */
 
 #scrollSection.opened .scrollWrap {
   height: var(--image-height, 1000px);
 }
 
-/* ALL IMAGE LAYERS HAVE SAME SIZE */
+/* ALL LAYERS SAME ORIGINAL IMAGE SIZE */
 
 .scrollLayer {
   position: absolute;
@@ -333,59 +325,49 @@ body {
   user-select: none;
 }
 
-/* TOP ROD
-   ORIGINAL TOP 12% */
+/* TOP ROD */
 
 #scrollTop {
   z-index: 10;
   clip-path: inset(0 0 88% 0);
-  transform: translateY(0);
-  transition:
-    transform 3s cubic-bezier(.2,.75,.25,1);
 }
 
-/* MIDDLE PAPER
-   HIDDEN WHEN CLOSED
-   REVEALS FROM TOP TO BOTTOM */
+/* PAPER - CLOSED */
 
 #scrollPaper {
   z-index: 5;
-  clip-path: inset(12% 0 16% 0);
 
-  transform: scaleY(.015);
-  transform-origin: center top;
+  /* Initially only a tiny hidden strip */
+  clip-path: inset(12% 0 84% 0);
 
   opacity: 0;
 
   transition:
-    transform 3s cubic-bezier(.2,.75,.25,1),
+    clip-path 3s cubic-bezier(.2,.75,.25,1),
     opacity 1.2s ease;
 }
 
-/* BOTTOM ROD
-   ORIGINAL BOTTOM 16%
-   CLOSED POSITION: MOVED UP UNDER TOP ROD */
+/* BOTTOM ROD - MOVED UP WHEN CLOSED */
 
 #scrollBottom {
   z-index: 11;
   clip-path: inset(84% 0 0 0);
 
+  /* Move original bottom rod up beneath top rod */
   transform: translateY(-72%);
 
   transition:
     transform 3s cubic-bezier(.2,.75,.25,1);
 }
 
-/* OPENING MOVEMENT */
-
-#scrollSection.opened #scrollTop {
-  transform: translateY(0);
-}
+/* OPEN PAPER */
 
 #scrollSection.opened #scrollPaper {
-  transform: scaleY(1);
+  clip-path: inset(12% 0 16% 0);
   opacity: 1;
 }
+
+/* BOTTOM ROD RETURNS TO ORIGINAL POSITION */
 
 #scrollSection.opened #scrollBottom {
   transform: translateY(0);
@@ -865,9 +847,6 @@ const dateSection = document.getElementById("dateSection");
 
 /* RUBAB ORIGINAL IMAGE SIZE */
 
-let rubabHeight = 0;
-let rubabWidth = 0;
-
 function setRubabDimensions() {
   const img = new Image();
 
@@ -875,18 +854,10 @@ function setRubabDimensions() {
     const maxWidth = Math.min(window.innerWidth, 650);
     const fullHeight = maxWidth * (img.naturalHeight / img.naturalWidth);
 
-    rubabHeight = fullHeight;
-    rubabWidth = maxWidth;
-
+    scrollWrap.style.width = maxWidth + "px";
     scrollWrap.style.setProperty("--image-height", fullHeight + "px");
 
-    /*
-      CLOSED HEIGHT:
-      TOP ROD 12%
-      BOTTOM ROD 16%
-      BOTTOM ROD MOVED UP BY 72%
-      SO BOTH RODS APPEAR TOGETHER
-    */
+    /* CLOSED ROLL HEIGHT: RODS TOGETHER */
 
     const closedHeight = fullHeight * 0.28;
 
@@ -901,7 +872,6 @@ function setRubabDimensions() {
 }
 
 setRubabDimensions();
-
 window.addEventListener("resize", setRubabDimensions);
 
 /* START STATE */
@@ -978,25 +948,11 @@ birdVideo.addEventListener("timeupdate", () => {
 
 /* RUBAB AUTOMATIC OPEN WHEN IT ENTERS VIEW */
 
-let scrollOpened = false;
-
 const scrollObserver = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && !scrollOpened) {
-        scrollOpened = true;
-
-        /*
-          OPEN CLASS FIRST:
-          HEIGHT WILL EXPAND
-          PAPER WILL REVEAL
-          BOTTOM ROD WILL MOVE DOWN
-        */
-
+      if (entry.isIntersecting) {
         scrollSection.classList.add("opened");
-
-        /* REMOVE OBSERVER AFTER OPEN */
-
         scrollObserver.unobserve(scrollSection);
       }
     });
