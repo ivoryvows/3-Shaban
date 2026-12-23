@@ -37,11 +37,6 @@ body {
   background: transparent;
 }
 
-body.scroll-locked {
-  overflow: hidden;
-  touch-action: none;
-}
-
 /* BACKGROUND */
 
 #background {
@@ -282,7 +277,7 @@ body.scroll-locked {
 }
 
 /* =========================================
-   CROPPED RUBAB SCROLL (CENTER CLOSED -> OPEN)
+   CROPPED RUBAB SCROLL (CANVAS PARTS)
 ========================================= */
 
 #scrollSection {
@@ -295,80 +290,52 @@ body.scroll-locked {
 .scrollStage {
   position: relative;
   width: min(100%, 650px);
-  height: var(--scroll-h, 960px);
   margin: 0 auto;
-  overflow: visible;
+  min-height: 160px;
 }
 
-.scrollPart {
+.scrollPiece {
   position: absolute;
   left: 0;
   width: 100%;
-  overflow: hidden;
+  height: auto;
+  display: block;
   pointer-events: none;
   user-select: none;
-  transition: transform 2.4s cubic-bezier(.22, .61, .36, 1),
-              clip-path 2.4s cubic-bezier(.22, .61, .36, 1),
-              opacity 0.6s ease;
+  transition: transform 2.3s cubic-bezier(.22, .61, .36, 1),
+              clip-path 2.3s cubic-bezier(.22, .61, .36, 1),
+              opacity 0.55s ease;
 }
 
-.scrollPart img {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: var(--scroll-h, 960px);
-  display: block;
-  object-fit: fill;
-}
-
-/* Top rod cropped from rubab.PNG, placed at center when closed */
-.rodTop {
+#rodTopImg {
   top: 0;
-  height: calc(var(--scroll-h, 960px) * 0.13);
   z-index: 20;
-  transform: translateY(calc(var(--scroll-h, 960px) * 0.37));
+  transform: translateY(var(--closed-top-y, 0px));
 }
 
-.rodTop img {
-  top: 0;
-}
-
-/* Middle paper cropped from rubab.PNG, starts collapsed at center */
-.paperSheet {
-  top: calc(var(--scroll-h, 960px) * 0.12);
-  height: calc(var(--scroll-h, 960px) * 0.72);
+#paperImg {
+  top: var(--paper-top, 90px);
   z-index: 10;
-  clip-path: inset(50% 0 50% 0);
   opacity: 0;
+  clip-path: inset(48% 0 48% 0);
 }
 
-.paperSheet img {
-  top: calc(var(--scroll-h, 960px) * -0.12);
-}
-
-/* Bottom rod + tassel cropped from rubab.PNG, placed touching top rod at center */
-.rodBottom {
-  top: calc(var(--scroll-h, 960px) * 0.82);
-  height: calc(var(--scroll-h, 960px) * 0.19);
+#rodBottomImg {
+  top: var(--open-bottom-y, 700px);
   z-index: 21;
-  transform: translateY(calc(var(--scroll-h, 960px) * -0.34));
+  transform: translateY(var(--closed-bottom-delta, -600px));
 }
 
-.rodBottom img {
-  top: calc(var(--scroll-h, 960px) * -0.82);
-}
-
-/* OPENED STATE */
-#scrollSection.opened .rodTop {
+#scrollSection.opened #rodTopImg {
   transform: translateY(0);
 }
 
-#scrollSection.opened .paperSheet {
-  clip-path: inset(0 0 0 0);
+#scrollSection.opened #paperImg {
   opacity: 1;
+  clip-path: inset(0 0 0 0);
 }
 
-#scrollSection.opened .rodBottom {
+#scrollSection.opened #rodBottomImg {
   transform: translateY(0);
 }
 
@@ -452,41 +419,13 @@ body.scroll-locked {
 }
 
 @keyframes heartTravel {
-  0% {
-    left: 29%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(0deg);
-  }
-  15% {
-    left: 29%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(360deg);
-  }
-  35% {
-    left: 41%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(720deg);
-  }
-  45% {
-    left: 41%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(1080deg);
-  }
-  65% {
-    left: 51%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(1440deg);
-  }
-  85% {
-    left: 51%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(1440deg);
-  }
-  100% {
-    left: 51%;
-    top: 65%;
-    transform: translate(-50%,-50%) rotate(1800deg);
-  }
+  0% { left: 29%; top: 65%; transform: translate(-50%,-50%) rotate(0deg); }
+  15% { left: 29%; top: 65%; transform: translate(-50%,-50%) rotate(360deg); }
+  35% { left: 41%; top: 65%; transform: translate(-50%,-50%) rotate(720deg); }
+  45% { left: 41%; top: 65%; transform: translate(-50%,-50%) rotate(1080deg); }
+  65% { left: 51%; top: 65%; transform: translate(-50%,-50%) rotate(1440deg); }
+  85% { left: 51%; top: 65%; transform: translate(-50%,-50%) rotate(1440deg); }
+  100% { left: 51%; top: 65%; transform: translate(-50%,-50%) rotate(1800deg); }
 }
 
 /* TIME VIDEO */
@@ -640,39 +579,14 @@ body.scroll-locked {
 /* MOBILE */
 
 @media(max-width:600px) {
-  #scrollSection {
-    padding: 25px 0 35px;
-  }
-
-  #dateSection {
-    padding: 25px 0 35px;
-  }
-
-  #timeSection,
-  #ridaSection {
-    padding: 12px 0 28px;
-  }
-
-  .birdBottom {
-    height: 65px;
-    margin-top: -35px;
-  }
-
-  .videoStage {
-    padding: 9px 7px;
-  }
-
-  .manqabatTitle {
-    padding: 12px 10px;
-  }
-
-  #venueSection {
-    padding: 15px 7px 25px;
-  }
-
-  #closing {
-    padding: 45px 18px 80px;
-  }
+  #scrollSection { padding: 25px 0 35px; }
+  #dateSection { padding: 25px 0 35px; }
+  #timeSection, #ridaSection { padding: 12px 0 28px; }
+  .birdBottom { height: 65px; margin-top: -35px; }
+  .videoStage { padding: 9px 7px; }
+  .manqabatTitle { padding: 12px 10px; }
+  #venueSection { padding: 15px 7px 25px; }
+  #closing { padding: 45px 18px 80px; }
 }
 </style>
 </head>
@@ -728,15 +642,9 @@ body.scroll-locked {
 
 <section id="scrollSection">
   <div class="scrollStage" id="scrollStage">
-    <div class="scrollPart rodTop">
-      <img src="rubab.PNG" alt="">
-    </div>
-    <div class="scrollPart paperSheet">
-      <img src="rubab.PNG" alt="Invitation">
-    </div>
-    <div class="scrollPart rodBottom">
-      <img src="rubab.PNG" alt="">
-    </div>
+    <img id="rodTopImg" class="scrollPiece" alt="">
+    <img id="paperImg" class="scrollPiece" alt="Invitation">
+    <img id="rodBottomImg" class="scrollPiece" alt="">
   </div>
 </section>
 
@@ -844,84 +752,116 @@ const birdStage = document.getElementById("birdStage");
 const birdVideo = document.getElementById("birdVideo");
 const scrollSection = document.getElementById("scrollSection");
 const scrollStage = document.getElementById("scrollStage");
+const rodTopImg = document.getElementById("rodTopImg");
+const paperImg = document.getElementById("paperImg");
+const rodBottomImg = document.getElementById("rodBottomImg");
 const dateSection = document.getElementById("dateSection");
 
-/* SYNC CROPPED RUBAB HEIGHT */
+/* CROP RUBAB.PNG INTO 3 REAL IMAGES USING CANVAS */
 
-function setRubabDimensions() {
-  const img = new Image();
-  img.onload = function() {
-    const maxWidth = Math.min(window.innerWidth, 650);
-    const fullHeight = maxWidth * (img.naturalHeight / img.naturalWidth);
-    scrollStage.style.width = maxWidth + "px";
-    scrollStage.style.setProperty("--scroll-h", fullHeight + "px");
-  };
-  img.src = "rubab.PNG";
+function cropSlice(sourceImg, sy, sh) {
+  const canvas = document.createElement("canvas");
+  canvas.width = sourceImg.naturalWidth;
+  canvas.height = sh;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(sourceImg, 0, sy, sourceImg.naturalWidth, sh, 0, 0, canvas.width, sh);
+  return canvas.toDataURL("image/png");
 }
 
-setRubabDimensions();
-window.addEventListener("resize", setRubabDimensions);
+function buildCroppedScroll() {
+  const srcImg = new Image();
+  srcImg.crossOrigin = "anonymous";
+  srcImg.onload = function() {
+    const w = srcImg.naturalWidth;
+    const h = srcImg.naturalHeight;
 
-/* SCROLL LOCK / UNLOCK FOR RUBAB OPEN */
+    const topH = Math.round(h * 0.13);
+    const paperY = Math.round(h * 0.12);
+    const paperH = Math.round(h * 0.71);
+    const botY = Math.round(h * 0.82);
+    const botH = h - botY;
+
+    rodTopImg.src = cropSlice(srcImg, 0, topH);
+    paperImg.src = cropSlice(srcImg, paperY, paperH);
+    rodBottomImg.src = cropSlice(srcImg, botY, botH);
+
+    const stageW = Math.min(window.innerWidth, 650);
+    const scale = stageW / w;
+    const scaledTopH = topH * scale;
+    const scaledPaperY = paperY * scale;
+    const scaledBotY = botY * scale;
+    const scaledFullH = h * scale;
+
+    scrollStage.style.width = stageW + "px";
+    scrollStage.style.height = scaledFullH + "px";
+    scrollStage.style.setProperty("--paper-top", scaledPaperY + "px");
+    scrollStage.style.setProperty("--open-bottom-y", scaledBotY + "px");
+    scrollStage.style.setProperty("--closed-top-y", (scaledFullH * 0.42) + "px");
+    scrollStage.style.setProperty(
+      "--closed-bottom-delta",
+      -((scaledBotY - scaledFullH * 0.42) - scaledTopH * 0.75) + "px"
+    );
+  };
+  srcImg.src = "rubab.PNG";
+}
+
+buildCroppedScroll();
+window.addEventListener("resize", buildCroppedScroll);
+
+/* SCROLL LOCK / UNLOCK ON RUBAB SECTION */
 
 let scrollPlayed = false;
-let lockY = 0;
+let scrollLockActive = false;
+let unlockTimer = null;
 
-function preventScrollEvent(e) {
-  e.preventDefault();
+function stopWheel(e) {
+  if (scrollLockActive) e.preventDefault();
 }
 
-function preventScrollKeys(e) {
+function stopTouch(e) {
+  if (scrollLockActive) e.preventDefault();
+}
+
+function stopKeys(e) {
+  if (!scrollLockActive) return;
   const keys = ["ArrowUp", "ArrowDown", "Space", "PageUp", "PageDown", "Home", "End"];
   if (keys.includes(e.code)) e.preventDefault();
 }
 
-function lockPageScroll() {
-  lockY = window.scrollY || window.pageYOffset || 0;
-  document.body.classList.add("scroll-locked");
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${lockY}px`;
-  document.body.style.width = "100%";
-  window.addEventListener("wheel", preventScrollEvent, { passive: false });
-  window.addEventListener("touchmove", preventScrollEvent, { passive: false });
-  window.addEventListener("keydown", preventScrollKeys, { passive: false });
+function lockScrollForOpen() {
+  if (scrollLockActive) return;
+  scrollLockActive = true;
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+
+  scrollSection.classList.add("opened");
+
+  clearTimeout(unlockTimer);
+  unlockTimer = setTimeout(() => {
+    scrollLockActive = false;
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+  }, 2450);
 }
 
-function unlockPageScroll() {
-  document.body.classList.remove("scroll-locked");
-  document.body.style.position = "";
-  document.body.style.top = "";
-  document.body.style.width = "";
-  window.removeEventListener("wheel", preventScrollEvent);
-  window.removeEventListener("touchmove", preventScrollEvent);
-  window.removeEventListener("keydown", preventScrollKeys);
-  window.scrollTo(0, lockY);
+window.addEventListener("wheel", stopWheel, { passive: false });
+window.addEventListener("touchmove", stopTouch, { passive: false });
+window.addEventListener("keydown", stopKeys, { passive: false });
+
+function checkScrollTrigger() {
+  if (scrollPlayed) return;
+  const rect = scrollSection.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const sectionCenter = rect.top + rect.height / 2;
+
+  if (rect.top < vh * 0.65 && sectionCenter > vh * 0.15) {
+    scrollPlayed = true;
+    scrollSection.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(lockScrollForOpen, 220);
+  }
 }
 
-const scrollObserver = new IntersectionObserver(
-  entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting && !scrollPlayed) {
-        scrollPlayed = true;
-        scrollObserver.unobserve(scrollSection);
-
-        lockPageScroll();
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            scrollSection.classList.add("opened");
-          });
-        });
-
-        setTimeout(() => {
-          unlockPageScroll();
-        }, 2550);
-      }
-    });
-  },
-  { threshold: 0.45 }
-);
-
-scrollObserver.observe(scrollSection);
+window.addEventListener("scroll", checkScrollTrigger, { passive: true });
 
 /* START STATE */
 
