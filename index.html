@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -276,9 +277,7 @@ body {
   background: linear-gradient(to bottom, transparent, rgba(255,255,255,.025), transparent);
 }
 
-/* =========================================
-   CROPPED RUBAB SCROLL (BALANCED ROD CROP + SLOW OPEN/CLOSE)
-========================================= */
+/* CROPPED RUBAB SCROLL */
 
 #scrollSection {
   position: relative;
@@ -378,7 +377,7 @@ body {
   border: 1px solid rgba(130,75,25,.65);
 }
 
-/* HEART (SMALLER SIZE) */
+/* HEART */
 
 #heartMarker {
   position: absolute;
@@ -411,7 +410,7 @@ body {
   filter: none;
 }
 
-/* HEART TRAVEL (1 -> 2 -> 3rd LOCKED) */
+/* HEART TRAVEL */
 
 #dateSection.animateHeart #heartMarker {
   opacity: 1;
@@ -479,7 +478,16 @@ body {
   background: transparent;
 }
 
-/* SPACE AFTER RIDA */
+/* SANO VIDEO - SAME FRAME AS RIDA */
+
+#sanoSection {
+  position: relative;
+  width: 100%;
+  padding: 20px 0 40px;
+  background: transparent;
+}
+
+/* SPACE AFTER SANO */
 
 #emptySpace {
   width: 100%;
@@ -487,7 +495,7 @@ body {
   background: transparent;
 }
 
-/* VENUE WITH HIDDEN MAP LINK */
+/* VENUE WITH MAP LINK */
 
 #venueSection {
   position: relative;
@@ -587,7 +595,9 @@ body {
 @media(max-width:600px) {
   #scrollSection { padding: 25px 0 35px; }
   #dateSection { padding: 25px 0 35px; }
-  #timeSection, #ridaSection { padding: 12px 0 28px; }
+  #timeSection, #ridaSection, #sanoSection {
+    padding: 12px 0 28px;
+  }
   .birdBottom { height: 65px; margin-top: -35px; }
   .videoStage { padding: 9px 7px; }
   .manqabatTitle { padding: 12px 10px; }
@@ -696,6 +706,23 @@ body {
       <video
         id="ridaVideo"
         src="rida.MP4"
+        playsinline
+        webkit-playsinline
+        preload="metadata"
+        muted
+      ></video>
+    </div>
+  </div>
+</section>
+
+<!-- SANO VIDEO (ADDED) -->
+
+<section id="sanoSection" class="reveal">
+  <div class="videoStage">
+    <div class="videoFrame">
+      <video
+        id="sanoVideo"
+        src="sano.MOV"
         playsinline
         webkit-playsinline
         preload="metadata"
@@ -823,7 +850,7 @@ function buildCroppedScroll() {
 buildCroppedScroll();
 window.addEventListener("resize", buildCroppedScroll);
 
-/* SCROLL LOCK: 1s CLOSED -> SLOW OPEN -> UNLOCK; CLOSE WHEN SCROLLING PAST */
+/* SCROLL LOCK */
 
 let scrollLockActive = false;
 let openDelayTimer = null;
@@ -871,14 +898,12 @@ function handleScrollState() {
   const rect = scrollSection.getBoundingClientRect();
   const vh = window.innerHeight || document.documentElement.clientHeight;
 
-  // Neeche scroll kar ke section se guzar jaye to wapis band
   if (rect.bottom < vh * 0.12) {
     clearTimeout(openDelayTimer);
     scrollSection.classList.remove("opened");
     return;
   }
 
-  // Upar se wapis aaye to bhi band state mein aakar reopen ho
   if (rect.top > vh * 0.92) {
     clearTimeout(openDelayTimer);
     scrollSection.classList.remove("opened");
@@ -906,7 +931,7 @@ window.addEventListener("scroll", handleScrollState, { passive: true });
 let started = false;
 let birdFrozen = false;
 
-/* OPENING TAP (STARTS MUSIC.MP3 IMMEDIATELY) */
+/* OPENING TAP */
 
 opening.addEventListener("click", async () => {
   if (started) return;
@@ -974,7 +999,7 @@ birdVideo.addEventListener("timeupdate", () => {
   }
 });
 
-/* HEART ANIMATION (REPLAYS 1 -> 2 -> 3rd LOCKED ON RE-ENTRY) */
+/* HEART ANIMATION */
 
 const heartObserver = new IntersectionObserver(
   entries => {
@@ -1031,6 +1056,7 @@ function setupScrollVideo(video) {
 
 setupScrollVideo(document.getElementById("timeVideo"));
 setupScrollVideo(document.getElementById("ridaVideo"));
+setupScrollVideo(document.getElementById("sanoVideo"));
 
 </script>
 
