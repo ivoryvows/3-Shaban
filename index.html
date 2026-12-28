@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +12,9 @@
 <link rel="preload" as="image" href="rubab.PNG">
 <link rel="preload" as="image" href="date.PNG">
 <link rel="preload" as="image" href="venue.JPEG">
+
+<!-- Cursive font for closing message -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -192,13 +196,13 @@ body {
   display: none;
 }
 
-/* VIDEO STAGES */
+/* VIDEO STAGES - REDUCED FRAME GAPS */
 
 .videoStage {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 12px 10px;
+  padding: 4px 4px;
   background: transparent;
 }
 
@@ -426,12 +430,12 @@ body {
   100% { left: 51%; top: 65%; transform: translate(-50%,-50%) rotate(1800deg); }
 }
 
-/* TIME VIDEO */
+/* TIME VIDEO - TIGHTER SPACING */
 
 #timeSection {
   position: relative;
   width: 100%;
-  padding: 20px 0 40px;
+  padding: 8px 0 12px;
   background: transparent;
 }
 
@@ -441,7 +445,7 @@ body {
   position: relative;
   width: calc(100% - 30px);
   max-width: 620px;
-  margin: 25px auto 12px;
+  margin: 12px auto 8px;
   padding: 15px 12px;
   text-align: center;
   color: #f0d69a;
@@ -468,21 +472,21 @@ body {
 .manqabatTitle::before { left: 12px; }
 .manqabatTitle::after { right: 12px; }
 
-/* RIDA VIDEO */
+/* RIDA VIDEO - TIGHTER SPACING */
 
 #ridaSection {
   position: relative;
   width: 100%;
-  padding: 20px 0 40px;
+  padding: 8px 0 12px;
   background: transparent;
 }
 
-/* SANO VIDEO - SAME FRAME AS RIDA */
+/* SANO VIDEO - TIGHTER SPACING */
 
 #sanoSection {
   position: relative;
   width: 100%;
-  padding: 20px 0 40px;
+  padding: 8px 0 12px;
   background: transparent;
 }
 
@@ -490,7 +494,7 @@ body {
 
 #emptySpace {
   width: 100%;
-  height: 50px;
+  height: 25px;
   background: transparent;
 }
 
@@ -499,7 +503,7 @@ body {
 #venueSection {
   position: relative;
   width: 100%;
-  padding: 20px 10px 30px;
+  padding: 15px 10px 25px;
   background: transparent;
 }
 
@@ -551,27 +555,27 @@ body {
   height: auto;
 }
 
-/* FINAL MESSAGE */
+/* FINAL MESSAGE - ELEGANT CURSIVE AND LESS GAP */
 
 #closing {
   position: relative;
-  padding: 65px 20px 100px;
+  padding: 25px 15px 40px;
   text-align: center;
   background: transparent;
 }
 
 .goldLine {
-  width: 120px;
+  width: 100px;
   height: 1px;
-  margin: 25px auto;
+  margin: 12px auto;
   background: linear-gradient(to right,transparent,#d9b56e,#f7e4a6,#d9b56e,transparent);
   box-shadow: 0 0 8px rgba(214,177,108,.4);
 }
 
 .closingText {
-  font-family: "Palatino Linotype","Book Antiqua",Georgia,serif;
-  font-size: clamp(26px,6vw,40px);
-  line-height: 1.7;
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-size: clamp(36px,9vw,56px);
+  line-height: 1.4;
   color: #650020;
   text-shadow: 0 1px 1px rgba(255,220,170,.35);
 }
@@ -594,14 +598,43 @@ body {
 @media(max-width:600px) {
   #scrollSection { padding: 25px 0 35px; }
   #dateSection { padding: 25px 0 35px; }
-  #timeSection, #ridaSection, #sanoSection {
-    padding: 12px 0 28px;
+
+  #timeSection,
+  #ridaSection,
+  #sanoSection {
+    padding: 5px 0 9px;
   }
-  .birdBottom { height: 65px; margin-top: -35px; }
-  .videoStage { padding: 9px 7px; }
-  .manqabatTitle { padding: 12px 10px; }
-  #venueSection { padding: 15px 7px 25px; }
-  #closing { padding: 45px 18px 80px; }
+
+  .videoStage {
+    padding: 3px 3px;
+  }
+
+  .birdBottom {
+    height: 65px;
+    margin-top: -35px;
+  }
+
+  .manqabatTitle {
+    padding: 12px 10px;
+    margin: 8px auto 5px;
+  }
+
+  #venueSection { padding: 12px 7px 20px; }
+
+  #emptySpace { height: 18px; }
+
+  #closing {
+    padding: 20px 12px 30px;
+  }
+
+  .goldLine {
+    margin: 9px auto;
+  }
+
+  .closingText {
+    font-size: clamp(36px,10vw,48px);
+    line-height: 1.35;
+  }
 }
 </style>
 </head>
