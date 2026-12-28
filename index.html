@@ -936,7 +936,9 @@ let birdFrozen = false;
 opening.addEventListener("click", async () => {
   if (started) return;
   started = true;
-
+  
+  firstVideo.playbackRate = 1.3;
+  
   musicBtn.style.display = "block";
   music.currentTime = 40;
   music.play().catch(() => {});
