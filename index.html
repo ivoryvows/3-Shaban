@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,7 +95,7 @@ body {
   overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition: opacity 1.5s ease, visibility 1.5s ease;
+  transition: opacity .25s ease, visibility .25s ease;
 }
 
 #opening img {
@@ -715,7 +714,7 @@ body {
   </div>
 </section>
 
-<!-- SANO VIDEO (ADDED) -->
+<!-- SANO VIDEO -->
 
 <section id="sanoSection" class="reveal">
   <div class="videoStage">
@@ -734,7 +733,7 @@ body {
 
 <div id="emptySpace"></div>
 
-<!-- VENUE (TAP TO OPEN GOOGLE MAP) -->
+<!-- VENUE -->
 
 <section id="venueSection" class="reveal">
   <a
@@ -797,6 +796,15 @@ const rodTopImg = document.getElementById("rodTopImg");
 const paperImg = document.getElementById("paperImg");
 const rodBottomImg = document.getElementById("rodBottomImg");
 const dateSection = document.getElementById("dateSection");
+
+/* PRELOAD FIRST VIDEO */
+
+firstVideo.preload = "auto";
+firstVideo.load();
+
+firstVideo.addEventListener("loadedmetadata", () => {
+  firstVideo.playbackRate = 2;
+});
 
 /* CROP RUBAB.PNG INTO 3 BALANCED SLICES */
 
@@ -931,14 +939,15 @@ window.addEventListener("scroll", handleScrollState, { passive: true });
 let started = false;
 let birdFrozen = false;
 
-/* OPENING TAP */
+/* OPENING TAP - QUICK START */
 
 opening.addEventListener("click", async () => {
   if (started) return;
   started = true;
-  
-  firstVideo.playbackRate = 1.3;
-  
+
+  firstVideo.playbackRate = 2;
+  firstVideo.currentTime = 0;
+
   musicBtn.style.display = "block";
   music.currentTime = 40;
   music.play().catch(() => {});
@@ -951,6 +960,7 @@ opening.addEventListener("click", async () => {
     await firstVideo.play();
   } catch (error) {
     firstVideo.muted = true;
+    firstVideo.playbackRate = 2;
     firstVideo.play().catch(() => {});
   }
 });
